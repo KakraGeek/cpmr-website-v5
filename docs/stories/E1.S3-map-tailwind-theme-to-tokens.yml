@@ -1,0 +1,99 @@
+id: E1.S3
+epic: E1
+title: Map Tailwind theme to consume design tokens
+status: TODO
+user_story: >
+  As a developer, I want Tailwind theme values mapped to exported design tokens,
+  so utility classes remain contract-compliant and do not drift from DESIGN.md.
+acceptance_criteria:
+  - tailwind.config.mjs maps colors, spacing, font sizes, radius, shadows, and z-index to token values.
+  - Astro Tailwind integration is configured in astro.config.mjs.
+  - Guardrails exist to discourage arbitrary Tailwind values that bypass tokens.
+  - Build and lint validate token-driven theme usage.
+  - Implementation preserves Astro static output compatibility and future Decap CMS compatibility.
+tasks:
+  - Configure token imports in tailwind.config.mjs and map required theme keys.
+  - Ensure @astrojs/tailwind integration is installed and configured in astro.config.mjs.
+  - Add or adjust lint guardrails for arbitrary Tailwind values that bypass tokens.
+  - Verify representative token-based classes compile correctly.
+dependencies:
+  - E1.S1
+  - E1.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - tailwind.config.mjs
+    - astro.config.mjs
+    - package.json
+    - src/styles/global.css
+    - .stylelintrc*
+    - eslint.config.*
+  files_forbidden:
+    - src/pages/**
+    - src/components/**
+    - src/content/**
+    - src/data/**
+    - public/documents/**
+    - public/images/**
+  verification_commands:
+    - npm run build
+    - npm run lint
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm Tailwind theme keys map to DESIGN.md token contract.
+  - Confirm architecture compliance for static build and no SSR dependency.
+  - Confirm future Decap CMS compatibility is preserved (no runtime CMS dependency introduced).
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate evidence is present for design integration surface.
+id: E1.S3
+epic: E1
+title: Map Tailwind theme to consume exported tokens
+status: TODO
+user_story: >
+  As a developer, I want Tailwind theme values sourced from exported tokens so
+  utility classes remain token-compliant and design drift is prevented.
+acceptance_criteria:
+  - Tailwind theme maps colors, spacing, typography, radius, shadow, and z-index from token exports.
+  - Astro Tailwind integration is installed and wired in Astro config.
+  - Default Tailwind theme settings that conflict with token governance are constrained.
+  - Linting warns on arbitrary Tailwind values that bypass token rules.
+tasks:
+  - Update tailwind.config.mjs to consume exported token values.
+  - Ensure @astrojs/tailwind integration is present and configured in astro.config.mjs.
+  - Update lint rules to flag token-bypassing arbitrary Tailwind values.
+  - Validate build and lint pass with token-driven classes.
+dependencies:
+  - E1.S1
+  - E1.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - tailwind.config.mjs
+    - astro.config.mjs
+    - src/styles/global.css
+    - package.json
+    - .stylelintrc.json
+    - .eslintrc.cjs
+  files_forbidden:
+    - src/content/**
+    - src/pages/**
+    - src/components/cards/**
+    - src/components/navigation/**
+    - public/documents/**
+  verification_commands:
+    - npm run build
+    - npm run lint
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm Tailwind theme output remains compliant with DESIGN.md token contract.
+  - Confirm implementation follows architecture Tailwind integration strategy.
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate review is completed before merge.

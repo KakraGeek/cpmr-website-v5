@@ -1,0 +1,51 @@
+id: E0.S3
+epic: E0
+title: Establish CI pipeline (build, lint, type, content checks)
+status: TODO
+user_story: >
+  As a maintainer, I want CI to run build, lint, typecheck, and Astro/content checks on every PR,
+  so that broken main is prevented and structural drift is caught early.
+acceptance_criteria:
+  - CI workflow runs npm ci, npm run lint, npm run typecheck, npx astro check, and npm run build on every PR and on main.
+  - Workflow fails fast on any failed step.
+  - Workflow uses dependency caching to keep feedback fast.
+  - dist build artifact is uploaded for human review.
+tasks:
+  - Create CI workflow file under .github/workflows for pull_request and main triggers.
+  - Add ordered validation steps for lint, typecheck, Astro check, and static build.
+  - Add dependency caching strategy for Node package manager usage.
+  - Upload dist as workflow artifact after successful build.
+  - Ensure local package scripts exist and match CI commands.
+dependencies:
+  - E0.S1
+  - E0.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - .github/workflows/ci.yml
+    - package.json
+    - package-lock.json
+  files_forbidden:
+    - src/content/**
+    - src/data/**
+    - src/components/**
+    - src/pages/**
+    - docs/02_design/**
+  verification_commands:
+    - npm run lint
+    - npm run typecheck
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm CI contract aligns with docs/03_architecture/04_architecture.md validation and fail-fast requirements.
+  - Confirm DESIGN.md validation: no token/component contract changes are introduced by CI setup.
+  - Confirm implementation preserves Astro static output compatibility.
+  - Confirm future Decap CMS compatibility is preserved by validating repository-based build checks without SSR/runtime CMS coupling.
+  - Confirm npm run build passes.
+  - Architect gate: required and approved because story defines validation/build contract for routing and deployment confidence.

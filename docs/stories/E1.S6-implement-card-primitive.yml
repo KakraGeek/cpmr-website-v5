@@ -1,0 +1,91 @@
+id: E1.S6
+epic: E1
+title: Implement Card primitive variants
+status: TODO
+user_story: >
+  As a developer, I want a base Card primitive with approved variants and slots,
+  so all higher-level card families inherit one contract-compliant foundation.
+acceptance_criteria:
+  - Card supports default, outlined, and elevated variants only.
+  - Variant styles map to required border, radius, spacing, and elevation tokens.
+  - Card supports semantic element override for structural flexibility.
+  - README documents downstream extension guidance for card families.
+  - Implementation preserves Astro static output compatibility and future Decap CMS compatibility.
+tasks:
+  - Create Card primitive component with strict variant mapping and slot structure.
+  - Add Card prop/type definitions for variant and semantic element control.
+  - Document contract usage in src/components/cards/README.md.
+  - Validate all variants render correctly using token-compliant styles.
+dependencies:
+  - E1.S3
+  - E1.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/components/cards/Card.astro
+    - src/components/cards/Card.types.ts
+    - src/components/cards/README.md
+  files_forbidden:
+    - src/pages/**
+    - src/content/**
+    - src/data/**
+    - public/documents/**
+    - public/images/**
+  verification_commands:
+    - npm run build
+    - npm run typecheck
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm Card variants and token mapping follow DESIGN.md contract.
+  - Confirm implementation follows architecture static-first and component reuse principles.
+  - Confirm future Decap CMS compatibility is preserved (presentation-only component change).
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+id: E1.S6
+epic: E1
+title: Implement Card primitive with approved variants
+status: TODO
+user_story: >
+  As a developer, I want a shared Card primitive with approved variants so all
+  downstream card families can reuse one enforced design contract.
+acceptance_criteria:
+  - Card supports default, outlined, and elevated variants only.
+  - Variant styling maps to approved radius, border, and elevation token usage.
+  - Component exposes slots for header, media, body, and footer.
+  - Component supports semantic element override via optional as prop.
+tasks:
+  - Create or update src/components/cards/Card.astro with typed variant and semantic props.
+  - Create or update src/components/cards/Card.types.ts for contract safety.
+  - Document extension guidance in src/components/cards/README.md.
+  - Validate variant rendering uses only token-compliant styling.
+dependencies:
+  - E1.S3
+  - E1.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/components/cards/Card.astro
+    - src/components/cards/Card.types.ts
+    - src/components/cards/README.md
+  files_forbidden:
+    - src/content/**
+    - src/pages/**
+    - src/components/navigation/**
+    - astro.config.mjs
+    - tailwind.config.mjs
+  verification_commands:
+    - npm run build
+    - npm run typecheck
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm Card variants and token mapping follow DESIGN.md.
+  - Confirm implementation follows architecture component strategy.
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate is not required for this story per story map.

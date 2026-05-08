@@ -1,0 +1,54 @@
+id: E9.S5
+epic: E9
+title: Past and upcoming grouping logic and static archives
+status: TODO
+user_story: >
+  As a visitor, I want events automatically grouped into upcoming and past on the index, so that I see what is actionable first.
+acceptance_criteria:
+  - At build time, events are split using isUpcoming(buildDate) and isPast(buildDate).
+  - Past events are accessible via a clearly labelled archive section or link.
+  - Build is reproducible (date stamping documented).
+tasks:
+  - Extend src/lib/content-mappers/events.ts with build-time grouping helpers using isUpcoming(buildDate) and isPast(buildDate).
+  - Update src/pages/events/index.astro to consume grouped lists and surface a clearly labelled archive for past events.
+  - Document build-time reference date behaviour (e.g. import.meta.env or documented build stamp) so output is reproducible.
+  - Avoid client-side runtime now that diverges from build-time grouping.
+  - Run npm run build and npx astro check.
+dependencies:
+  - E9.S1
+  - E9.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/lib/content-mappers/events.ts
+    - src/pages/events/index.astro
+    - src/content/events/**
+  files_forbidden:
+    - docs/**
+    - _bmad/**
+    - "src/pages/events/[slug].astro"
+    - src/components/content/EventsCalendar.astro
+    - src/components/cards/EventCard.astro
+    - src/content/config.ts
+    - public/**
+    - src/layouts/**
+    - src/data/**
+    - src/content/news/**
+    - src/content/announcements/**
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md for index layout where applicable.
+  - Confirm implementation follows Architecture §11.
+  - Confirm static build passes.
+  - Confirm no client-only current time is used for grouping; behaviour matches build-time rules.
+  - Confirm event editorial content remains in src/content/events; index page only filters and presents collection data.
+  - Confirm CMS-content validation items for events collection paths per docs/03_architecture/05_content_architecture_and_cms_strategy.md.

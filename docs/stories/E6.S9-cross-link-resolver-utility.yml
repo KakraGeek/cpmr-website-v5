@@ -1,0 +1,57 @@
+id: E6.S9
+epic: E6
+title: cross-link resolver utility
+status: TODO
+user_story: >
+  As a developer, I want a single resolver utility that turns slug references into
+  full entries with backlinks, so that components do not reimplement relationship logic.
+acceptance_criteria:
+  - src/lib/content-mappers/relationships.ts exposes typed helpers such as getStaffByDepartment and getPublicationsByProject.
+  - Build fails when a slug reference cannot be resolved.
+  - Helpers are reusable across department, project, publication, and staff pages.
+  - Implementation preserves static Astro output and future Decap CMS compatibility.
+tasks:
+  - Implement or update typed relationship helpers in src/lib/content-mappers/relationships.ts.
+  - Add strict reference validation that throws build-time errors for unresolved slugs.
+  - Refactor consuming pages/mappers minimally to adopt shared resolver APIs.
+  - Ensure resolver assumptions align with collection schemas in src/content/config.ts.
+dependencies:
+  - E5.S1
+  - E5.S2
+  - E6.S1
+  - E6.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/lib/content-mappers/relationships.ts
+    - src/lib/content-mappers/**
+    - src/content/config.ts
+    - src/pages/departments/**
+    - src/pages/research/**
+    - src/pages/staff/**
+  files_forbidden:
+    - src/pages/services/**
+    - src/pages/products/**
+    - src/pages/news/**
+    - src/pages/events/**
+    - astro.config.*
+  verification_commands:
+    - npx astro check
+    - npm run typecheck
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm unresolved slug references fail the build with explicit errors.
+  - Confirm resolver usage eliminates duplicated relationship logic in target routes.
+  - Confirm content relationship contracts remain driven by src/content or src/data and no editable relationship data is hardcoded in templates/components.
+  - Confirm Decap CMS compatibility is preserved for relationship fields and collection mapping.
+  - Confirm implementation follows DESIGN.md where UI-facing helper outputs affect rendered patterns.
+  - Confirm implementation follows architecture relationship-integrity and static-build rules.
+  - Confirm forbidden files were not modified.
+  - Confirm static Astro build passes.
+  - Confirm Architect gate approval is recorded (relationship contract change).

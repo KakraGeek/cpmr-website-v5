@@ -1,0 +1,53 @@
+id: E9.S3
+epic: E9
+title: Event detail dynamic route
+status: TODO
+user_story: >
+  As a visitor, I want each event's detail page showing date/time, venue, status, organiser, and registration link if applicable, so that I can decide on attendance.
+acceptance_criteria:
+  - Route generated via getStaticPaths from the events collection.
+  - Renders all required fields with status badge (text-labelled, not color-only).
+  - Registration link opens externally with rel="noopener".
+tasks:
+  - Implement src/pages/events/[slug].astro with getStaticPaths over the events collection.
+  - Map collection entry fields to presentation using Container, Section, Card, and EventCard patterns per DESIGN.md.
+  - Implement accessible status badge with visible text label.
+  - Add external registration links with rel="noopener noreferrer" as appropriate.
+  - Run npm run build and npx astro check.
+dependencies:
+  - E9.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - "src/pages/events/[slug].astro"
+    - src/content/events/**
+  files_forbidden:
+    - docs/**
+    - _bmad/**
+    - src/pages/events/index.astro
+    - src/content/config.ts
+    - src/lib/content-mappers/events.ts
+    - src/components/cards/EventCard.astro
+    - public/**
+    - src/layouts/**
+    - src/styles/**
+    - src/data/**
+    - src/content/news/**
+    - src/content/announcements/**
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (Container, Section, Card, EventCard).
+  - Confirm implementation follows Architecture §11.
+  - Confirm static build passes.
+  - Confirm dynamic route /events/[slug] change is reviewed with Architecture (Architect gate).
+  - Confirm all event fields on the page are sourced from the collection entry, not hardcoded template copy.
+  - Confirm CMS-content validation: editorial content remains under src/content/events; templates stay presentation-focused.

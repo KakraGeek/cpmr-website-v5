@@ -1,0 +1,120 @@
+id: E5.S4
+epic: E5
+title: departments slug landing route engine
+status: TODO
+user_story: >
+  As a visitor, I want each department landing page generated from the
+  departments collection, so that adding a department needs no code changes.
+acceptance_criteria:
+  - "Implement src/pages/departments/[slug]/index.astro using getStaticPaths over departments collection."
+  - "Render DepartmentHero, overview, functions/capabilities, linked projects preview, linked publications preview, and department contact panel."
+  - "Include sticky in-page anchor navigation on long pages per UX guidance."
+  - "Unknown slugs produce static 404 behavior."
+  - "No department landing content is hardcoded per-department in Astro templates; editable content is sourced from src/content or src/data."
+  - "Route engine remains compatible with future Decap CMS-managed department entries."
+tasks:
+  - "Create or update src/pages/departments/[slug]/index.astro with static path generation."
+  - "Create or update src/components/content/DepartmentLanding.astro for layout composition."
+  - "Integrate DepartmentHero, DepartmentTabs, and contact panel with collection-driven props."
+  - "Implement relationship-driven sections for projects/publications previews."
+  - "Add anchor-nav behavior for long pages with accessible linking."
+  - "Run route, build, and static-output validation."
+  - "Capture architect gate evidence for routing/engine boundary approval."
+dependencies:
+  - E5.S1
+  - E5.S2
+  - E5.S3
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/departments/[slug]/index.astro
+    - src/components/content/DepartmentLanding.astro
+    - src/components/content/DepartmentContactPanel.astro
+    - src/components/content/DepartmentHero.astro
+    - src/components/navigation/DepartmentTabs.astro
+    - src/lib/content-mappers/**
+    - src/content/departments/**
+  files_forbidden:
+    - src/pages/services/**
+    - src/pages/products/**
+    - src/pages/news/**
+    - src/pages/events/**
+    - src/pages/resources/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+    - npm run lint
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm all department landing pages are generated via getStaticPaths.
+  - Confirm no one-off hardcoded department pages/content exist.
+  - Confirm sticky anchor navigation behavior works accessibly on long pages.
+  - Confirm changed files are only within allowed paths.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows docs/02_design/DESIGN.md contracts and token rules.
+  - Confirm implementation follows docs/03_architecture/04_architecture.md route and static-engine rules.
+  - Confirm Decap CMS compatibility for adding/editing department entries without template rewrites.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm architect gate approval is recorded (required by story map and routing/engine boundary impact).
+  - Confirm build and lint commands pass.
+id: E5.S4
+epic: E5
+title: departments slug landing route engine
+status: TODO
+user_story: >
+  As a visitor, I want each department landing page generated from the
+  departments collection, so that adding a department needs no code changes.
+acceptance_criteria:
+  - src/pages/departments/[slug]/index.astro uses getStaticPaths over the departments collection.
+  - Landing route renders hero, overview, functions/capabilities, linked project preview, linked publications preview, and contact panel.
+  - Sticky in-page anchor navigation appears on long pages.
+  - Unknown slugs result in static 404 behavior.
+tasks:
+  - Implement getStaticPaths-driven department landing route in src/pages/departments/[slug]/index.astro.
+  - Build or update DepartmentLanding composition to render required sections from collection data.
+  - Integrate sticky in-page anchor navigation behavior for long content.
+  - Ensure route remains fully static with no runtime backend/client fetching.
+dependencies:
+  - E5.S1
+  - E5.S2
+  - E5.S3
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/03_architecture/04_architecture.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/01_planning/02_prd.md
+execution:
+  files_allowed:
+    - src/pages/departments/[slug]/index.astro
+    - src/components/content/DepartmentLanding.astro
+    - src/components/content/DepartmentContactPanel.astro
+    - src/components/navigation/DepartmentTabs.astro
+    - src/lib/content-mappers/**
+    - src/styles/**
+  files_forbidden:
+    - src/pages/api/**
+    - src/pages/about/**
+    - src/content/config.ts
+    - astro.config.mjs
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm route generation uses collection-driven getStaticPaths and no hardcoded department pages.
+  - Confirm implementation follows DESIGN.md component/tokens for landing composition.
+  - Confirm implementation follows architecture for static routing and engine boundaries.
+  - Confirm unknown slugs resolve to static 404 behavior.
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate approval is captured for routing and engine boundary changes.

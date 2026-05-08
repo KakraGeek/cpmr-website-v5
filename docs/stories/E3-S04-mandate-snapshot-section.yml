@@ -1,0 +1,56 @@
+id: E3-S04
+epic: E3
+title: Mandate snapshot section
+status: TODO
+user_story: >
+  As a stakeholder verifying institutional credibility, I want a concise
+  mandate snapshot on the homepage, so that within one screen I understand
+  who CPMR is and why the institute matters.
+acceptance_criteria:
+  - The section renders a heading, a short institutional summary, and a single tertiary CTA pointing to the About page.
+  - The section uses the existing `SectionHeader` component (the `with-kicker` variant is acceptable).
+  - The body width respects `width.reading.measure` from DESIGN.md so the summary remains readable.
+  - All editable mandate copy is sourced from a structured data record under `src/data/homepage/`, never hardcoded inside the Astro template.
+  - No timeline animation, decorative kicker scripts, or third-party motion libraries are introduced.
+tasks:
+  - Implement `src/components/content/MandateSnapshot.astro` as a presentation-only component that consumes a typed `{ kicker, heading, summary, ctaLabel, ctaHref }` record via props.
+  - Compose the existing `SectionHeader` component inside `MandateSnapshot.astro` (do not duplicate its markup) and respect the `with-kicker` variant when a kicker is present.
+  - Apply DESIGN.md tokens (`font.size.2xl`/`font.size.3xl`, `space.3`, `color.text.primary`, `width.reading.measure`) per the SectionHeader contract.
+  - Create `src/data/homepage/mandate.ts` containing the institutional summary copy, kicker, heading, CTA label, and CTA href to `/about`.
+  - Verify the section can be rendered standalone with seeded data without modifying any other component.
+dependencies:
+  - E1-S04
+  - E1-S05
+context_files:
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+  - docs/04_stories/05_story_map.md
+execution:
+  files_allowed:
+    - src/components/content/MandateSnapshot.astro
+    - src/data/homepage/mandate.ts
+  files_forbidden:
+    - src/components/content/SectionHeader.astro
+    - src/pages/**
+    - src/layouts/**
+    - src/content/**
+    - src/components/layout/**
+    - src/components/cards/**
+    - public/**
+    - astro.config.mjs
+    - astro.config.ts
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied (heading, summary, single tertiary CTA to About, reading-measure body width, no animations).
+  - Confirm no forbidden files were changed (in particular, the existing `SectionHeader.astro` was consumed but not modified).
+  - Confirm DESIGN.md `SectionHeader` contract and tokens (`font.size.2xl`/`font.size.3xl`, `space.3`, `color.text.primary`, `width.reading.measure`) are honored.
+  - Confirm implementation aligns with architecture section 17 and the content architecture homepage strategy (section 14).
+  - Confirm Astro static output and shared-hosting compatibility are preserved (no SSR-only paths, no runtime fetches).
+  - Confirm editable mandate copy lives in `src/data/homepage/mandate.ts` and is not hardcoded in `MandateSnapshot.astro`.
+  - Confirm `MandateSnapshot.astro` remains presentation-focused and consumes props only, preserving future Decap CMS compatibility.
+  - Confirm `npm run build` passes.

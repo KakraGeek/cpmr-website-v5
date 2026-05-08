@@ -1,0 +1,65 @@
+id: E10.S3
+epic: E10
+title: Media gallery index page
+status: TODO
+user_story: >
+  As a visitor, I want a media gallery grouped by category, so that I can browse institutional photos and videos.
+acceptance_criteria:
+  - Route /media exists (or under /news/media per UX §20 if that is the chosen IA).
+  - Categories are visible as chip filters; default shows all.
+  - Keyboard-navigable lightbox or viewer; no autoplay with sound.
+tasks:
+  - Implement the gallery index using getCollection('media') only; use src/pages/media/index.astro unless IA mandates a nested path under news (then adjust allowed paths accordingly); no hardcoded gallery items.
+  - Implement category chip filters and wire GalleryCard plus MediaViewer per DESIGN.md GalleryCard contract.
+  - Ensure captions and alt text come from collection entries; verify keyboard access on the viewer.
+  - Run npm run build and npx astro check.
+dependencies:
+  - E10.S1
+  - E1.S6
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/media/index.astro
+    - src/components/cards/GalleryCard.astro
+    - src/components/content/MediaViewer.client.ts
+    - src/content/media/**
+  files_forbidden:
+    - docs/**
+    - _bmad/**
+    - src/content/config.ts
+    - "src/pages/media/[slug].astro"
+    - src/components/cards/DownloadCard.astro
+    - src/pages/resources/downloads.astro
+    - public/**
+    - src/layouts/**
+    - src/styles/**
+    - src/data/**
+    - src/content/downloads/**
+    - src/content/news/**
+    - src/content/announcements/**
+    - src/content/departments/**
+    - src/content/staff/**
+    - src/content/research/**
+    - src/content/products/**
+    - src/content/services/**
+    - src/content/events/**
+    - src/content/pages/**
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (GalleryCard contract, tokens).
+  - Confirm implementation follows Architecture §12.
+  - Confirm static build passes.
+  - Confirm routing choice for the gallery index is reviewed with Architecture (Architect gate).
+  - Confirm no media titles, captions, or category labels are hardcoded as editorial content; presentation chrome only in templates; gallery data from src/content/media.
+  - Confirm CMS-content edits remain scoped to src/content/media for gallery entries in this story.
+  - Manually verify keyboard navigation on the media viewer (no autoplay with sound).

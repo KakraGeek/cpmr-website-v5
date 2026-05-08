@@ -1,0 +1,41 @@
+id: E11.S3
+epic: E11
+title: SearchBox component (header-inline + full-page)
+status: TODO
+user_story: >
+  As a visitor, I want a search input in the header and on the search page, so that I can begin a search from anywhere.
+acceptance_criteria:
+  - Variants header-inline and full-page.
+  - Always paired with a real label (no placeholder-as-only-label).
+  - Uses tokenized focus ring.
+tasks:
+  - Implement SearchBox.astro with header-inline and full-page variants.
+  - Ensure each input has an associated real label (not placeholder-as-label).
+  - Apply DESIGN.md focus-ring tokens (e.g. elevation.focus) to the control.
+dependencies:
+  - E1.S5
+  - E2.S3
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/components/content/SearchBox.astro
+  files_forbidden:
+    - src/content/**
+    - public/documents/**
+    - src/pages/**
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (SearchBox contract; radius.md, space.3, color.border.strong, elevation.focus).
+  - Confirm implementation follows architecture (Architecture §16).
+  - Confirm static build passes.
+  - Confirm keyboard focus order and visible focus ring on the search control.
+  - Confirm presentation-only component: no hardcoded institutional prose; labels are structural/accessibility text only per UX.

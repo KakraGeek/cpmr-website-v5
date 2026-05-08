@@ -1,0 +1,107 @@
+id: E4.S9
+epic: E4
+title: Partners and Affiliations page
+status: TODO
+user_story: >
+  As a partner or stakeholder, I want a page listing verified partners and
+  affiliations, so that CPMR collaboration context is clear.
+acceptance_criteria:
+  - Route /about/partners exists.
+  - Page lists only verified partners with documented permission.
+  - Where applicable, trust-strip data source is reused consistently.
+  - Institutional page content is sourced from src/content/pages and/or src/data, not hardcoded in templates/components.
+  - npm run build succeeds with static output compatibility preserved.
+tasks:
+  - Implement or update src/pages/about/partners.astro as a presentation-focused page template.
+  - Create or update src/content/pages/partners.md for editable institutional copy.
+  - Update or reuse partner trust data source in src/data/footer/trust.ts where overlap exists.
+  - Ensure data mapping avoids duplicate hardcoded partner entries across template and data files.
+  - Run build and route verification.
+dependencies:
+  - E4.S1
+  - E3.S9
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/about/partners.astro
+    - src/content/pages/partners.md
+    - src/content/pages/**
+    - src/data/footer/trust.ts
+  files_forbidden:
+    - src/content/staff/**
+    - src/content/departments/**
+    - src/content/news/**
+    - src/layouts/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm only verified/approved partner entries are rendered.
+  - Confirm final editable institutional and partner data is stored in src/content or src/data, not hardcoded in Astro templates/components.
+  - Confirm Astro templates remain presentation-focused.
+  - Confirm Decap CMS future compatibility for partners content/data sources.
+  - Confirm implementation follows DESIGN.md trust-pattern and institutional page guidance.
+  - Confirm implementation follows architecture routing, data-driven content, and static-output constraints.
+  - Confirm no forbidden files were changed.
+  - Confirm Architect-gate review is completed for route and src/data integration change.
+  - Confirm static build passes.
+id: E4.S9
+epic: E4
+title: Partners and Affiliations page
+status: TODO
+user_story: >
+  As a partner or stakeholder, I want a page listing CPMR verified partners and affiliations, so that institutional collaboration context is clear.
+acceptance_criteria:
+  - Route /about/partners exists.
+  - Page lists verified partners with permission documented.
+  - Trust strip data source is reused where entries overlap.
+  - Unverified or expired partnerships are not published.
+tasks:
+  - Create or update src/pages/about/partners.astro for partner listing route.
+  - Add or update partner content source in src/content/pages/partners.md when narrative context is required.
+  - Reuse or integrate trust-strip data source from src/data/footer/trust.ts for overlapping partner records.
+  - Render partner list and trust context with accessible structure and clear labels.
+  - Run build and capture content-owner permission verification for each published partner.
+dependencies:
+  - E4.S1
+  - E3.S9
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/pages/about/partners.astro
+    - src/content/pages/partners.md
+    - src/data/footer/trust.ts
+    - src/components/content/TrustLogosStrip.*
+    - src/components/common/Section.*
+  files_forbidden:
+    - src/content/staff/**
+    - src/pages/services/**
+    - src/pages/research/**
+    - src/lib/search/**
+    - src/content/config.ts
+    - astro.config.*
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm route /about/partners renders verified partners only.
+  - Confirm permission/approval evidence exists for all displayed partner entries.
+  - Confirm trust strip data source is reused where overlap exists.
+  - Confirm implementation follows DESIGN.md trust-strip and token constraints.
+  - Confirm implementation follows architecture static routing and data-integration rules.
+  - Confirm static build passes.
+  - Confirm no forbidden files were changed.
+  - Architect gate: confirm route/data integration change is reviewed by architecture owner.

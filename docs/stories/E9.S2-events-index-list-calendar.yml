@@ -1,0 +1,58 @@
+id: E9.S2
+epic: E9
+title: Events index page with list and calendar view
+status: TODO
+user_story: >
+  As a visitor, I want an events page showing upcoming and past events with both list and calendar views, so that I can plan attendance.
+acceptance_criteria:
+  - Route /events exists.
+  - Tabs or toggle provide List (default) and Calendar (static month grid pre-rendered).
+  - Upcoming and past sections are clearly separated.
+  - Calendar is statically rendered (no server cron; no JS-only calendar requiring runtime data).
+tasks:
+  - Implement src/pages/events/index.astro loading events from the events collection only (no hardcoded event bodies).
+  - Add list view with upcoming and past sections using EventCard and design tokens.
+  - Implement src/components/content/EventsCalendar.astro for static month grid presentation.
+  - Wire tab or toggle UI per UX §19; ensure static output compatibility.
+  - Run npm run build and npx astro check.
+dependencies:
+  - E9.S1
+  - E9.S4
+  - E9.S5
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/events/index.astro
+    - src/components/content/EventsCalendar.astro
+    - src/content/events/**
+  files_forbidden:
+    - docs/**
+    - _bmad/**
+    - "src/pages/events/[slug].astro"
+    - src/components/cards/EventCard.astro
+    - src/lib/content-mappers/events.ts
+    - public/**
+    - src/layouts/**
+    - src/styles/**
+    - src/content/news/**
+    - src/content/announcements/**
+    - src/content/config.ts
+    - src/data/**
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (EventCard, Container, Section, table-like grid patterns).
+  - Confirm implementation follows Architecture §11.
+  - Confirm static build passes.
+  - Confirm routing change for /events is reviewed with Architecture (Architect gate).
+  - Confirm no event title, body, or institutional copy is hardcoded in Astro except presentation chrome; all event content from src/content/events.
+  - Confirm CMS-content paths remain limited to src/content/events for edits in this story.

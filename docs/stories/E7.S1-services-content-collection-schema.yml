@@ -1,0 +1,48 @@
+id: E7.S1
+epic: E7
+title: services content collection schema
+status: TODO
+user_story: >
+  As a content author, I want a typed services collection, so that all services
+  (Clinic, DAU, Animal Experimentation, Nursery, Library) follow the same template.
+acceptance_criteria:
+  - "Define services collection fields: title, slug, priority (priority | standard), summary, audience, requirements[], processSteps[], fees[], faqs[], forms[] (downloads slug refs), contact, seo, lastReviewed."
+  - "npx astro check validates the schema and seed entries."
+  - "No payment or booking fields; editable service content lives under src/content/services, not hardcoded in Astro templates."
+  - "Schema preserves static Astro output and future Decap CMS compatibility."
+tasks:
+  - "Extend src/content/config.ts with the services collection schema per architecture §10."
+  - "Add or update src/content/services/README.md with field and authoring guidance."
+  - "Add at least one sample service entry under src/content/services/ that validates under npx astro check."
+  - "Ensure forms[] uses slug references compatible with the downloads collection (no hardcoded document URLs in templates)."
+dependencies:
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/content/config.ts
+    - src/content/services/**
+  files_forbidden:
+    - src/pages/**
+    - src/components/**
+    - src/layouts/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm services schema fields match the story map (including priority, fees, faqs, forms slug refs, lastReviewed).
+  - Confirm final editable service content is in src/content/services and not hardcoded in Astro templates or components.
+  - Confirm Decap CMS compatibility is preserved for the services collection shape and field names.
+  - Confirm implementation follows DESIGN.md where applicable.
+  - Confirm implementation follows docs/03_architecture/04_architecture.md §10 and content/CMS strategy.
+  - Confirm no forbidden files were changed.
+  - Confirm static Astro build passes.
+  - Confirm Architect gate approval is recorded (schema contract change).

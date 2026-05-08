@@ -1,0 +1,46 @@
+id: E2.S6
+epic: E2
+title: Breadcrumbs component inline-text and with-home-icon variants
+status: TODO
+user_story: >
+  As a visitor on multi-level pages, I want breadcrumbs that reflect my path so
+  that I can backtrack and stay oriented.
+acceptance_criteria:
+  - Component accepts typed breadcrumb items with label and href.
+  - Component renders nav with aria-label Breadcrumb and ordered list semantics.
+  - Last breadcrumb item is marked with aria-current="page".
+  - with-home-icon variant is supported.
+  - Desktop behavior never collapses to a single breadcrumb item.
+tasks:
+  - Build or update src/components/navigation/Breadcrumbs.astro with semantic structure and variant support.
+  - Define or refine src/components/navigation/Breadcrumbs.types.ts for typed props.
+  - Integrate breadcrumb slot/usage pattern with layout or representative consumer without auto-derivation logic.
+  - Validate screen-reader and keyboard navigation behavior.
+dependencies:
+  - E2.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/components/navigation/Breadcrumbs.astro
+    - src/components/navigation/Breadcrumbs.types.ts
+    - src/layouts/Layout.astro
+  files_forbidden:
+    - src/content/**
+    - src/data/navigation/**
+    - src/data/footer/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied for semantics and variant behavior.
+  - Confirm implementation follows DESIGN.md Breadcrumbs contract and typography/spacing token rules.
+  - Confirm implementation follows architecture guidance for reusable presentation components.
+  - Confirm no forbidden files were changed.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm future Decap CMS compatibility is preserved by avoiding hardcoded editable institutional content in breadcrumb consumers.
+  - Confirm Architect gate is not required by story map; escalate for Architect review if breadcrumb integration changes routing semantics or shared design contracts.

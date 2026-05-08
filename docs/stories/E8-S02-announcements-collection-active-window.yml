@@ -1,0 +1,44 @@
+id: E8.S2
+epic: E8
+title: "`announcements` content collection schema with active window"
+status: TODO
+user_story: >
+  As an editor, I want a typed `announcements` collection with `startDate`, `endDate`, and `priority`, so that the announcement band only shows currently relevant notices.
+acceptance_criteria:
+  - "Fields: title, slug, body, startDate, endDate, priority (`info | warning | urgent`), ctaLabel, ctaHref, seo."
+  - "Helpers compute `isActive(today)` for static-build context."
+  - "`npx astro check` validates."
+tasks:
+  - "Extend `src/content/config.ts` with the `announcements` collection schema."
+  - "Add `src/lib/content-mappers/announcements.ts` with `isActive` helper appropriate for static generation (no extra client time-zone logic beyond story guardrails)."
+  - "Add minimal seeded entries under `src/content/announcements/` for validation."
+dependencies:
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/content/config.ts
+    - src/lib/content-mappers/announcements.ts
+    - src/content/announcements/**
+  files_forbidden:
+    - src/pages/**
+    - src/components/**
+    - public/**
+    - src/content/news/**
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md.
+  - Confirm implementation follows Architecture §11.
+  - Confirm Architect approval for announcements schema (gate per story map).
+  - "Confirm static `astro build` output remains compatible."
+  - "Confirm editable announcement entries live under `src/content/announcements/` and align with Decap-ready collection strategy; no hardcoded announcement body copy in Astro templates."

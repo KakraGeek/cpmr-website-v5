@@ -1,0 +1,53 @@
+id: E7.S4
+epic: E7
+title: Service detail template
+status: TODO
+user_story: >
+  As a visitor, I want a consistent service detail page (overview, audience, requirements,
+  process, fees, FAQs, contact), so that every service answers the same questions.
+acceptance_criteria:
+  - "Route pattern /services/[slug] with routes generated via getStaticPaths."
+  - "Standard blocks render in the defined order from collection entry data."
+  - "Fees render via Table fees variant."
+  - "FAQs render via FAQAccordion single-open variant."
+  - "No price-only blocks without context; no hover-only FAQ answers."
+  - "All narrative and structured fields come from src/content/services; templates remain presentation-focused."
+tasks:
+  - "Create or update src/pages/services/[slug].astro with getStaticPaths from services collection."
+  - "Implement or update src/components/content/ServiceDetail.astro to compose blocks in required order."
+  - "Wire fees and FAQ data from frontmatter/content into Table and FAQAccordion without hardcoding institution-specific copy in Astro except layout chrome."
+dependencies:
+  - E7.S1
+  - E7.S7
+  - E7.S8
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/services/[slug].astro
+    - src/components/content/ServiceDetail.astro
+    - src/lib/content-mappers/**
+    - src/content/services/**
+  files_forbidden:
+    - src/content/config.ts
+    - src/pages/products/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm all seeded services render required blocks in order with Table fees and FAQAccordion single-open.
+  - Confirm service body copy and structured fields are sourced from src/content/services, not hardcoded as final content in templates.
+  - Confirm Decap CMS compatibility for service detail fields and block structure.
+  - Confirm implementation follows docs/02_design/DESIGN.md (Table, FAQAccordion, Container, Section, Card).
+  - Confirm implementation follows docs/03_architecture/04_architecture.md §10.
+  - Confirm no forbidden files were changed.
+  - Confirm static Astro build passes.
+  - Confirm Architect gate or routing-impact review evidence is recorded (dynamic service routes).

@@ -1,0 +1,49 @@
+id: E2.S3
+epic: E2
+title: UtilityNavigation desktop-inline and mobile-condensed variants
+status: TODO
+user_story: >
+  As a visitor with high-intent tasks, I want a utility bar that exposes Clinic,
+  DAU, Contact, Search, Downloads, Careers/Opportunities, and Accessibility
+  quickly, so that I reach key destinations in one or two interactions.
+acceptance_criteria:
+  - Desktop utility navigation renders as a compact horizontal bar above primary nav with all required items.
+  - Mobile utility navigation renders a condensed icon-plus-label strip with the same items.
+  - Search trigger is always visible and never hidden.
+  - Keyboard tab order is logical and visible focus styling is tokenized.
+  - Utility item labels and links are data-driven from src/data/navigation/utility.ts.
+tasks:
+  - Implement or update src/components/navigation/UtilityNavigation.astro with desktop-inline and mobile-condensed variants.
+  - Create or update src/data/navigation/utility.ts with typed utility item definitions.
+  - Wire Search trigger to placeholder /search route contract without adding search page logic.
+  - Validate focus order and interaction parity on desktop and mobile breakpoints.
+dependencies:
+  - E2.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/components/navigation/UtilityNavigation.astro
+    - src/data/navigation/utility.ts
+    - src/data/navigation/README.md
+  files_forbidden:
+    - src/content/**
+    - src/data/footer/**
+    - src/pages/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied on desktop and mobile utility variants.
+  - Confirm implementation follows DESIGN.md UtilityNavigation contract and forbidden-variant rules.
+  - Confirm implementation follows architecture rules separating data from presentation.
+  - Confirm no forbidden files were changed.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm editable utility content is stored only in src/data/navigation and not hardcoded in Astro templates/components.
+  - Confirm files_changed are limited to narrow navigation component/data paths for future Decap CMS compatibility.
+  - Confirm Architect gate is not required by story map; escalate for Architect review if route contract or shared navigation dependency behavior changes.

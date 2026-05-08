@@ -1,0 +1,59 @@
+id: E3-S07
+epic: E3
+title: News and Events preview lanes (separated)
+status: TODO
+user_story: >
+  As a visitor following CPMR updates, I want separate news and events lanes
+  on the homepage, so that editorial updates and scheduled activities are
+  not mixed.
+acceptance_criteria:
+  - The homepage renders two distinct lanes — a News lane and an Events lane — side-by-side on desktop and stacked on mobile.
+  - The News lane uses `NewsCard` (`homepage` variant); the Events lane uses `EventCard` (`upcoming` variant).
+  - Each lane links to its respective hub page (`/news` and `/events`) via a clearly labeled link.
+  - Empty-state behavior matches UX section 26 (lane-level empty handling, no mixed feed fallback).
+  - Published date metadata is never hidden; news and events records are read separately and never combined into a single generic feed.
+tasks:
+  - Implement `src/components/cards/NewsCard.astro` honoring the DESIGN.md `NewsCard` contract and exposing the `homepage` variant.
+  - Implement `src/components/cards/EventCard.astro` honoring the DESIGN.md `EventCard` contract and exposing the `upcoming` variant (filters to events with `startDate` >= today).
+  - Implement `src/components/content/NewsEventsPreview.astro` reading the `news` and `events` collections separately and rendering the two side-by-side / stacked lanes.
+  - Apply UX section 26 empty-state handling per lane (do not fall back to mixing the other domain).
+  - Verify build-time-only data access; no runtime fetch or SSR dependency is introduced.
+dependencies:
+  - E1-S06
+  - E8-S01
+  - E9-S01
+context_files:
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+  - docs/04_stories/05_story_map.md
+execution:
+  files_allowed:
+    - src/components/cards/NewsCard.astro
+    - src/components/cards/EventCard.astro
+    - src/components/content/NewsEventsPreview.astro
+  files_forbidden:
+    - src/content/**
+    - src/content/config.ts
+    - src/pages/**
+    - src/layouts/**
+    - src/components/layout/**
+    - src/data/**
+    - public/**
+    - astro.config.mjs
+    - astro.config.ts
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied (two separated lanes, correct variants, hub links, lane-scoped empty states, published dates visible, no mixed feed).
+  - Confirm no forbidden files were changed and the `news` / `events` collection schemas (owned by E8-S01 / E9-S01) were not modified.
+  - Confirm DESIGN.md `NewsCard` and `EventCard` contracts are honored.
+  - Confirm implementation aligns with architecture section 11 and the content architecture news/events separation rule (section 16).
+  - Confirm Astro static output and shared-hosting compatibility are preserved (build-time read only; no SSR, no runtime fetch).
+  - Confirm card copy is read from `src/content/news` and `src/content/events` and is not hardcoded in any Astro template.
+  - Confirm `NewsCard.astro`, `EventCard.astro`, and `NewsEventsPreview.astro` remain presentation-focused and consume props only, preserving future Decap CMS compatibility.
+  - Confirm metadata sanitation (no excerpt noise leakage between domains) per content architecture section 16.
+  - Confirm `npm run build` passes.

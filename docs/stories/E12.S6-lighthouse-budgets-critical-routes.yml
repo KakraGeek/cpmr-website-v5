@@ -1,0 +1,47 @@
+id: E12.S6
+epic: E12
+title: Lighthouse budgets on critical routes
+status: TODO
+user_story: >
+  As a maintainer, I want Lighthouse budgets enforced on Home, Clinic, DAU, Department landing, and Search, so that performance regressions are caught early.
+acceptance_criteria:
+  - lighthouse-ci or unlighthouse is configured with thresholds LCP less than or equal to 2.5s, CLS less than or equal to 0.1, INP less than or equal to 200ms where measurable.
+  - CI runs against built dist served locally.
+  - Failures fail CI and produce artifacts for human triage.
+tasks:
+  - Add Lighthouse CI (or unlighthouse) config with the stated budgets on Home, Clinic, DAU, Department landing, and Search routes.
+  - Ensure the CI job builds the site, serves dist, runs Lighthouse, and uploads reports.
+  - Keep triage human-led per story map (no QA agent dependency).
+dependencies:
+  - E0.S3
+  - E3.S10
+  - E5.S4
+  - E7.S5
+  - E7.S6
+  - E11.S5
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - lighthouserc.json
+    - package.json
+    - package-lock.json
+    - .github/workflows/**
+  files_forbidden:
+    - docs/**
+    - public/documents/**
+    - src/**
+  verification_commands:
+    - npm run build
+    - npm run lighthouse
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md.
+  - Confirm implementation follows architecture (performance and quality gates).
+  - Confirm forbidden file validation passed.
+  - Confirm static build passes and Lighthouse runs against static output.
+  - Confirm Architect gate for build and CI configuration (Lighthouse integration matches architecture §19 and §24).
+  - Confirm no dependency on a missing QA agent; humans interpret Lighthouse artifacts.

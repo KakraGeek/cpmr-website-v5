@@ -1,0 +1,44 @@
+id: E11.S6
+epic: E11
+title: No-results UX state with quick links and reset
+status: TODO
+user_story: >
+  As a visitor whose search returns nothing, I want a clear no-results state suggesting Clinic, DAU, Departments, Publications, Contact, so that I can recover quickly.
+acceptance_criteria:
+  - No-results panel includes plain-language message, suggested links, query-text preserved, Reset filters control if any active filter.
+  - Spelling suggestion hint when index supports it (best-effort; can defer to P2 if heavy).
+tasks:
+  - Implement SearchNoResults.astro (and wire from search client) for the empty state.
+  - Load suggested quick-link labels and targets from src/data (not hardcoded institutional strings in the template).
+  - Preserve visible query text and provide Reset filters when filters are active.
+  - Optionally surface a best-effort spelling hint only if supported by index/metadata without third-party APIs.
+dependencies:
+  - E11.S5
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/components/content/SearchNoResults.astro
+    - src/components/content/SearchClient.client.ts
+    - src/pages/search.astro
+    - src/data/search/no-results-quick-links.yaml
+  files_forbidden:
+    - src/content/**
+    - public/documents/**
+  verification_commands:
+    - npm run build
+    - npm run preview
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (Container, Section, ButtonLink, tokenized text).
+  - Confirm implementation follows architecture (Architecture §14).
+  - Confirm static build passes; manual nonsense-query shows no-results state.
+  - Confirm quick-link labels and URLs live in src/data/search/no-results-quick-links.yaml (or equivalent under src/data), not hardcoded in Astro markup.
+  - Confirm CMS-content validation: institutional recovery links remain editor-updatable via src/data per content architecture addendum.
+  - Confirm optional spelling hint does not introduce runtime dependency on external suggest APIs (story map guardrail).

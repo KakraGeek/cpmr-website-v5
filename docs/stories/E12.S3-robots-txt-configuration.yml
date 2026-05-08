@@ -1,0 +1,38 @@
+id: E12.S3
+epic: E12
+title: robots.txt configuration
+status: TODO
+user_story: >
+  As a search engine, I want a robots.txt advising crawlers correctly, so that indexing reflects publication intent.
+acceptance_criteria:
+  - public/robots.txt references sitemap.xml.
+  - Default policy allows crawling.
+  - Disallow rules exist for any future drafts or preview routes as defined in architecture or PRD.
+tasks:
+  - Create or update public/robots.txt with Sitemap directive pointing to the deployed sitemap URL path.
+  - Add Allow/Disallow rules consistent with PRD and architecture for previews or draft routes if applicable.
+  - Confirm robots.txt is copied to dist and reachable at site root after build.
+dependencies:
+  - E12.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - public/robots.txt
+  files_forbidden:
+    - src/**
+    - astro.config.mjs
+    - scripts/**
+    - .github/workflows/**
+    - docs/**
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md.
+  - Confirm implementation follows architecture.
+  - Confirm forbidden file validation passed.
+  - Confirm static build passes and robots.txt is present in dist.

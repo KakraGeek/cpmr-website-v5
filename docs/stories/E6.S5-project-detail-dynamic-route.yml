@@ -1,0 +1,58 @@
+id: E6.S5
+epic: E6
+title: project detail dynamic route
+status: TODO
+user_story: >
+  As a researcher, I want a project detail page showing background, objectives,
+  activities, status, outputs, collaborators, and contact, so that I can evaluate
+  the project deeply.
+acceptance_criteria:
+  - Route /research/projects/[slug] is generated via getStaticPaths from projects collection.
+  - Page renders required sections: background, objectives, activities, status, outputs, collaborators, contact.
+  - Page cross-links to related departments and publications.
+  - Unknown slug routes emit 404 behavior.
+  - Implementation preserves static Astro output and future Decap CMS compatibility.
+tasks:
+  - Implement or update src/pages/research/projects/[slug].astro to use getStaticPaths and typed project data.
+  - Render all required detail sections and relationship links using collection fields.
+  - Integrate publication and department references through relationship mapping utilities.
+  - Add defensive rendering for optional content while preserving required citation/project fields.
+dependencies:
+  - E6.S1
+  - E6.S2
+  - E5.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/research/projects/[slug].astro
+    - src/components/content/**
+    - src/lib/content-mappers/**
+    - src/content/projects/**
+    - src/content/publications/**
+    - src/content/departments/**
+  files_forbidden:
+    - src/pages/services/**
+    - src/pages/products/**
+    - src/pages/news/**
+    - src/pages/events/**
+    - astro.config.*
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm route generation uses getStaticPaths and unknown slugs resolve to 404 behavior.
+  - Confirm project detail content and institutional text are sourced from src/content or src/data, not hardcoded in templates/components.
+  - Confirm related departments/publications links resolve from relationship data.
+  - Confirm Decap CMS compatibility is preserved for project and linked publication content.
+  - Confirm implementation follows DESIGN.md component patterns for detail pages.
+  - Confirm implementation follows architecture dynamic-route and relationship rules.
+  - Confirm forbidden files were not modified.
+  - Confirm static Astro build passes.
+  - Confirm Architect gate review completed for dynamic routing and relationship integration.

@@ -1,0 +1,103 @@
+id: E4.S3
+epic: E4
+title: History page
+status: TODO
+user_story: >
+  As a stakeholder, I want CPMR history presented clearly, so that institutional
+  legitimacy is established.
+acceptance_criteria:
+  - Route /about/history exists.
+  - Timeline pattern is used only if chronology quality is sufficient; otherwise page remains factual and scannable without forced timeline.
+  - Content is sourced from src/content/pages/history.md and not hardcoded in templates/components.
+  - npm run build succeeds with static output compatibility preserved.
+tasks:
+  - Implement or update src/pages/about/history.astro as a presentation-focused route template.
+  - Create or update src/content/pages/history.md with verified historical content and metadata.
+  - Add conditional rendering for timeline presentation only when content supports meaningful chronology.
+  - Ensure breadcrumb and section structure aligns with design system usage.
+  - Run build and route verification.
+dependencies:
+  - E4.S1
+  - E4.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/about/history.astro
+    - src/content/pages/history.md
+    - src/content/pages/**
+  files_forbidden:
+    - src/content/staff/**
+    - src/content/departments/**
+    - src/content/news/**
+    - src/layouts/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm chronology guardrail is respected (no forced timeline on thin content).
+  - Confirm final editable institutional text is in src/content/pages and not hardcoded in Astro templates/components.
+  - Confirm Astro templates remain presentation-focused with content collection sourcing.
+  - Confirm Decap CMS future compatibility for page collection editing.
+  - Confirm implementation follows DESIGN.md (Container, Section, SectionHeader, Breadcrumbs patterns as applicable).
+  - Confirm implementation follows architecture route and static-output rules.
+  - Confirm no forbidden files were changed.
+  - Confirm Architect-gate review is completed for route-level change (/about/history).
+  - Confirm static build passes.
+id: E4.S3
+epic: E4
+title: History page
+status: TODO
+user_story: >
+  As a stakeholder, I want CPMR history laid out clearly, so that institutional legitimacy is established.
+acceptance_criteria:
+  - Route /about/history exists.
+  - Timeline pattern is used only if content has meaningful chronology.
+  - Content is sourced from the pages collection.
+  - Page contains no placeholder content.
+tasks:
+  - Create or update src/pages/about/history.astro for the history route.
+  - Add or update src/content/pages/history.md with verified historical content and metadata.
+  - Implement conditional timeline rendering so timeline UI appears only when chronology data is meaningful.
+  - Ensure breadcrumbs and headings remain accessible and semantically ordered.
+  - Run build and complete content-owner sign-off.
+dependencies:
+  - E4.S1
+  - E4.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/pages/about/history.astro
+    - src/content/pages/history.md
+    - src/components/common/Breadcrumbs.*
+    - src/components/common/SectionHeader.*
+  files_forbidden:
+    - src/content/staff/**
+    - src/content/services/**
+    - src/pages/services/**
+    - src/pages/research/**
+    - src/lib/search/**
+    - astro.config.*
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm route /about/history renders with collection-sourced content.
+  - Confirm timeline appears only when chronology is sufficient; otherwise a factual non-timeline layout is used.
+  - Confirm implementation follows DESIGN.md and avoids decorative clutter.
+  - Confirm implementation follows architecture static routing and content rules.
+  - Confirm static build passes.
+  - Confirm no forbidden files were changed.
+  - Architect gate: confirm route/content pattern change is reviewed for architecture compliance.

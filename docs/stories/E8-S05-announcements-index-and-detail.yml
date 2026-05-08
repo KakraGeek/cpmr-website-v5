@@ -1,0 +1,42 @@
+id: E8.S5
+epic: E8
+title: "Announcements index and detail (`/announcements`, `/announcements/[slug]`)"
+status: TODO
+user_story: >
+  As a visitor, I want an announcements index and detail pages, so that I can review past or active notices in full.
+acceptance_criteria:
+  - "Route `/announcements` lists active and recent announcements per story map."
+  - "`/announcements/[slug]` renders detail for each announcement entry."
+  - "Listing respects `isActive(today)` for static-build active grouping/filtering."
+tasks:
+  - "Implement `src/pages/announcements/index.astro` using the `announcements` collection and `isActive` helper."
+  - "Implement `src/pages/announcements/[slug].astro` with `getStaticPaths`."
+  - Ensure active vs inactive (or recent) presentation matches acceptance criteria without marquee, auto-scroll, or email behaviors.
+dependencies:
+  - E8.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/announcements/index.astro
+    - src/pages/announcements/[slug].astro
+  files_forbidden:
+    - src/content/config.ts
+    - src/lib/content-mappers/announcements.ts
+    - src/pages/news/**
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - "Confirm implementation follows DESIGN.md (`AnnouncementBand` where used for highlight, `Card`)."
+  - Confirm implementation follows Architecture §11.
+  - Confirm Architect review for new announcements routes and collection integration.
+  - "Confirm static `astro build` output remains compatible."
+  - "Confirm announcement copy lives in `src/content/announcements/`; pages only bind collection data."

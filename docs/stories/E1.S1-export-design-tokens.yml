@@ -1,0 +1,93 @@
+id: E1.S1
+epic: E1
+title: Export design tokens to src/design/tokens.json
+status: TODO
+user_story: >
+  As a developer, I want the DESIGN.md token block exported to a machine-readable
+  tokens.json, so that downstream tooling consumes one canonical token source.
+acceptance_criteria:
+  - src/design/tokens.json contains color, typography, spacing, layout, radius, elevation, and z token groups from DESIGN.md.
+  - Token export is maintained via a repeatable generator script or clearly version-tracked process.
+  - JSON structure is validated against a TypeScript token type definition.
+  - Implementation preserves Astro static output compatibility and future Decap CMS compatibility.
+tasks:
+  - Create token export artifact at src/design/tokens.json from DESIGN.md token definitions.
+  - Add or update token typing file in src/design/tokens.d.ts for structural validation.
+  - Add optional generation utility in scripts/ for deterministic token export updates.
+  - Verify token parity against DESIGN.md and document parity check notes for review.
+dependencies:
+  - E0.S1
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/design/tokens.json
+    - src/design/tokens.d.ts
+    - scripts/generate-tokens.mjs
+  files_forbidden:
+    - src/pages/**
+    - src/content/**
+    - src/data/**
+    - public/documents/**
+    - public/images/**
+  verification_commands:
+    - npm run build
+    - npm run typecheck
+    - node -e "require('./src/design/tokens.json')"
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm token groups and values match DESIGN.md contract.
+  - Confirm implementation follows architecture static-first constraints.
+  - Confirm future Decap CMS compatibility is preserved (no runtime CMS dependency introduced).
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate evidence is present for token contract surface.
+id: E1.S1
+epic: E1
+title: Export design tokens to src/design/tokens.json
+status: TODO
+user_story: >
+  As a developer, I want the DESIGN.md token block exported to a machine-readable
+  tokens.json so that downstream tooling consumes a single canonical source.
+acceptance_criteria:
+  - src/design/tokens.json contains color, typography, spacing, layout, radius, elevation, and z token groups from DESIGN.md.
+  - Token export parity is maintained with a generator script or equivalent sync mechanism.
+  - JSON export is validated against a TypeScript token type definition.
+tasks:
+  - Create or update src/design/tokens.json with token groups required by DESIGN.md.
+  - Create or update src/design/tokens.d.ts to type the token export structure.
+  - Add or update a token sync mechanism (for example scripts/generate-tokens.mjs) and document expected usage.
+  - Validate token export loads correctly and passes type checks.
+dependencies:
+  - E0.S1
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/design/tokens.json
+    - src/design/tokens.d.ts
+    - scripts/generate-tokens.mjs
+    - package.json
+  files_forbidden:
+    - src/pages/**
+    - src/content/**
+    - src/components/**
+    - src/layouts/**
+    - docs/01_planning/**
+  verification_commands:
+    - npm run build
+    - npm run typecheck
+    - node -e "require('./src/design/tokens.json')"
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm token values and structure align with DESIGN.md token definitions.
+  - Confirm implementation follows architecture token integration strategy.
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate review is completed before merge.

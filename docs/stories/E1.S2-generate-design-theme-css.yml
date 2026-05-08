@@ -1,0 +1,94 @@
+id: E1.S2
+epic: E1
+title: Generate design-theme.css from exported tokens
+status: TODO
+user_story: >
+  As a developer, I want CSS custom properties generated from tokens into
+  src/styles/design-theme.css, so all UI styling consumes tokens instead of literal values.
+acceptance_criteria:
+  - src/styles/design-theme.css defines root custom properties for the design token system.
+  - Theme stylesheet is globally imported for site-wide token availability.
+  - A reduced-motion media query stub exists per design contract requirements.
+  - Literal design values outside allowed token/theme files are avoided.
+  - Implementation preserves Astro static output compatibility and future Decap CMS compatibility.
+tasks:
+  - Generate or author src/styles/design-theme.css with root CSS custom properties mapped from tokens.
+  - Wire global stylesheet import in the global styles entrypoint used by Layout.
+  - Add optional generation script for reproducible theme CSS output from token source.
+  - Validate that token variables resolve correctly in browser-computed styles.
+dependencies:
+  - E1.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/styles/design-theme.css
+    - src/styles/global.css
+    - scripts/generate-theme-css.mjs
+  files_forbidden:
+    - src/pages/**
+    - src/content/**
+    - src/data/**
+    - public/documents/**
+    - public/images/**
+  verification_commands:
+    - npm run build
+    - npm run lint
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm generated CSS properties align with DESIGN.md tokens.
+  - Confirm reduced-motion stub exists and is token-compliant.
+  - Confirm implementation follows architecture static-first constraints.
+  - Confirm future Decap CMS compatibility is preserved (no runtime CMS dependency introduced).
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate evidence is present.
+id: E1.S2
+epic: E1
+title: Generate design-theme.css from exported tokens
+status: TODO
+user_story: >
+  As a developer, I want CSS custom properties generated from tokens.json into
+  src/styles/design-theme.css so that components can use tokenized values without
+  literal design values.
+acceptance_criteria:
+  - src/styles/design-theme.css defines root custom properties mapped from token groups.
+  - design-theme.css is imported globally for downstream layout consumption.
+  - A reduced-motion media-query stub is present.
+  - No literal design values are introduced outside token theme files.
+tasks:
+  - Create or update src/styles/design-theme.css with token-driven CSS custom properties.
+  - Create or update token-to-theme generation script if needed.
+  - Wire global import in stylesheet entry used by layouts.
+  - Validate reduced-motion baseline exists and builds correctly.
+dependencies:
+  - E1.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/02_design/03_ux_blueprint.md
+execution:
+  files_allowed:
+    - src/styles/design-theme.css
+    - src/styles/global.css
+    - scripts/generate-theme-css.mjs
+    - package.json
+  files_forbidden:
+    - src/content/**
+    - src/pages/**
+    - src/components/navigation/**
+    - src/data/**
+    - docs/01_planning/**
+  verification_commands:
+    - npm run build
+    - npm run lint
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm generated theme variables map to DESIGN.md tokens.
+  - Confirm implementation follows architecture style and token strategy.
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate review is completed before merge.

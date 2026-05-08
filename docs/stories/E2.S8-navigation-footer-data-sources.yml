@@ -1,0 +1,60 @@
+id: E2.S8
+epic: E2
+title: Centralized navigation and footer typed data sources
+status: TODO
+user_story: >
+  As an editor, I want navigation and footer link data centralized in src/data,
+  so that updates happen in one place without component-level code edits.
+acceptance_criteria:
+  - src/data/navigation/primary.ts exports a typed mega-menu tree.
+  - src/data/navigation/utility.ts exports typed utility navigation items.
+  - src/data/footer/columns.ts, contact.ts, and trust.ts export typed footer data.
+  - Type-safe imports are consumable by header, utility, mega/mobile navigation, and footer components.
+  - A README documents editor update workflow for navigation/footer data.
+tasks:
+  - Normalize and type navigation data contracts in src/data/navigation/primary.ts and utility.ts.
+  - Normalize and type footer data contracts in src/data/footer/columns.ts, contact.ts, and trust.ts.
+  - Add or update src/data/navigation/README.md with update and governance guidance.
+  - Refactor dependent navigation/footer components to consume centralized typed exports only.
+dependencies:
+  - E2.S2
+  - E2.S3
+  - E2.S4
+  - E2.S5
+  - E2.S7
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/data/navigation/primary.ts
+    - src/data/navigation/utility.ts
+    - src/data/navigation/README.md
+    - src/data/footer/columns.ts
+    - src/data/footer/contact.ts
+    - src/data/footer/trust.ts
+    - src/components/navigation/SiteHeader.astro
+    - src/components/navigation/UtilityNavigation.astro
+    - src/components/navigation/MegaNavigation.astro
+    - src/components/navigation/MobileNavigation.astro
+    - src/components/navigation/SiteFooter.astro
+  files_forbidden:
+    - src/content/**
+    - src/pages/**
+    - src/content/config.ts
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run typecheck
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied including typed-export and consumer import checks.
+  - Confirm implementation follows DESIGN.md by preserving presentation-data separation and component contracts.
+  - Confirm implementation follows architecture section on data-driven navigation/footer source boundaries.
+  - Confirm no forbidden files were changed.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm editable navigation/footer content is stored only in src/data and not hardcoded in templates/components.
+  - Confirm files_changed remain within the narrow approved data and consuming component paths for future Decap CMS compatibility.
+  - Confirm Architect gate is not required by story map; escalate for Architect review if content-source boundaries, dependency behavior, or integration contracts change.

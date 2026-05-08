@@ -1,0 +1,50 @@
+id: E12.S5
+epic: E12
+title: Accessibility smoke checks (axe-core via Playwright)
+status: TODO
+user_story: >
+  As a maintainer, I want automated accessibility smoke checks on key templates, so that obvious WCAG regressions are caught before deploy.
+acceptance_criteria:
+  - Playwright and @axe-core/playwright are installed and configured.
+  - Smoke tests cover Home, About overview, Department landing, Department staff, Clinic, DAU, Service detail, News listing, Search results, and 404.
+  - CI runs the accessibility smoke suite on pull requests and failures block merge.
+  - Human reviewer remains the final accessibility authority per PRD.
+tasks:
+  - Add Playwright and @axe-core/playwright dependencies and playwright.config.ts.
+  - Implement tests under tests/a11y/ for the listed routes or templates.
+  - Wire the suite into CI with fail-on-violation policy and human-readable artifacts.
+  - Document in-repo that results are interpreted by humans, not an external QA agent.
+dependencies:
+  - E11.S5
+  - E7.S5
+  - E7.S6
+  - E5.S4
+  - E2.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - playwright.config.ts
+    - tests/a11y/**
+    - package.json
+    - package-lock.json
+    - .github/workflows/**
+  files_forbidden:
+    - docs/**
+    - public/documents/**
+  verification_commands:
+    - npm run build
+    - npx playwright test tests/a11y/
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (accessibility-related design guidance).
+  - Confirm implementation follows architecture (accessibility and quality gates).
+  - Confirm forbidden file validation passed.
+  - Confirm static build passes before Playwright runs against preview or built output as configured.
+  - Confirm Architect gate for CI and dependency changes (Playwright and axe integration align with architecture §18 and §24).
+  - Confirm no dependency on a missing QA agent; failures are triaged by humans.

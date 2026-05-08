@@ -1,0 +1,54 @@
+id: E10.S4
+epic: E10
+title: Optional media detail route
+status: TODO
+user_story: >
+  As a visitor, I want a detail page for individual media entries, so that I can read full captions and contextual links.
+acceptance_criteria:
+  - Route generated via getStaticPaths (only if the collection has detail-eligible entries).
+  - Page renders caption, date, category, and contextual links to news, events, or departments as specified in content.
+tasks:
+  - Implement src/pages/media/[slug].astro using getStaticPaths from the media collection; omit or guard paths when no detail-eligible entries exist.
+  - Render caption, date, category, and contextual links from entry frontmatter or body; use Container, Section, and GalleryCard per DESIGN.md.
+  - Avoid comments, embeds, or third-party trackers not allowed by guardrails.
+  - Run npm run build and npx astro check.
+dependencies:
+  - E10.S1
+  - E10.S3
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/media/[slug].astro
+    - src/content/media/**
+  files_forbidden:
+    - docs/**
+    - _bmad/**
+    - src/content/config.ts
+    - src/pages/media/index.astro
+    - src/components/cards/GalleryCard.astro
+    - src/components/content/MediaViewer.client.ts
+    - src/components/cards/DownloadCard.astro
+    - public/**
+    - src/layouts/**
+    - src/styles/**
+    - src/data/**
+    - src/content/downloads/**
+    - src/lib/**
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (Container, Section, GalleryCard).
+  - Confirm implementation follows Architecture §12.
+  - Confirm static build passes.
+  - Confirm dynamic routing and getStaticPaths behavior is reviewed with Architecture (Architect gate).
+  - Confirm no editorial captions or link targets are hardcoded in the template; all from src/content/media entries.
+  - Confirm CMS-content scope stays limited to src/content/media for detail pages in this story.

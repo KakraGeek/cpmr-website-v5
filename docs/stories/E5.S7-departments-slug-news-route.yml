@@ -1,0 +1,116 @@
+id: E5.S7
+epic: E5
+title: departments slug news route
+status: TODO
+user_story: >
+  As a stakeholder, I want department-scoped news, so that I can follow updates
+  from a specific unit.
+acceptance_criteria:
+  - "Implement src/pages/departments/[slug]/news.astro using getStaticPaths."
+  - "List news linked to department references and sort newest first."
+  - "Render empty state with link to global news when no department news exists."
+  - "Keep news separate from announcements and events in data/query/rendering logic."
+  - "Editable news and department content remains in src/content or src/data; no hardcoded final news content in templates/components."
+  - "Route remains compatible with future Decap CMS collection editing."
+tasks:
+  - "Create or update src/pages/departments/[slug]/news.astro with static path generation."
+  - "Update relation logic for department-scoped news under src/lib/content-mappers as needed."
+  - "Update src/components/cards/NewsCard.astro only as needed for listing behavior."
+  - "Integrate DepartmentTabs and DepartmentContactPanel on route."
+  - "Verify strict model separation across news, events, and announcements."
+  - "Run schema/build verification and empty-state check."
+dependencies:
+  - E5.S4
+  - E8.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/departments/[slug]/news.astro
+    - src/components/cards/NewsCard.astro
+    - src/components/content/DepartmentContactPanel.astro
+    - src/components/navigation/DepartmentTabs.astro
+    - src/lib/content-mappers/**
+    - src/content/news/**
+    - src/content/departments/**
+  files_forbidden:
+    - src/pages/events/**
+    - src/pages/announcements/**
+    - src/pages/services/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+    - npm run lint
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm news route is generated via getStaticPaths for all department slugs.
+  - Confirm strict separation of news from announcements/events is preserved.
+  - Confirm empty-state behavior and global-news linking work.
+  - Confirm no editable news/department content is hardcoded in templates/components.
+  - Confirm changed files are only within allowed paths.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows docs/02_design/DESIGN.md NewsCard and token rules.
+  - Confirm implementation follows docs/03_architecture/04_architecture.md and content-model separation rules.
+  - Confirm Decap CMS compatibility for department/news content editing.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm architect routing-impact review evidence is recorded.
+  - Confirm build and lint commands pass.
+id: E5.S7
+epic: E5
+title: departments slug news route
+status: TODO
+user_story: >
+  As a stakeholder, I want department-scoped news, so that I can follow updates
+  from a specific unit.
+acceptance_criteria:
+  - src/pages/departments/[slug]/news.astro uses getStaticPaths.
+  - News is filtered to the department and sorted newest-first.
+  - Empty state follows UX guidance and links to global news.
+tasks:
+  - Implement department news route with getStaticPaths and department context.
+  - Filter and sort news entries by department relation and recency.
+  - Implement empty state with link to global news surface.
+  - Ensure route excludes unrelated content types such as announcements/events.
+dependencies:
+  - E5.S4
+  - E8.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/01_planning/02_prd.md
+execution:
+  files_allowed:
+    - src/pages/departments/[slug]/news.astro
+    - src/components/cards/NewsCard.astro
+    - src/components/navigation/DepartmentTabs.astro
+    - src/components/content/DepartmentContactPanel.astro
+    - src/lib/content-mappers/**
+    - src/styles/**
+  files_forbidden:
+    - src/pages/departments/index.astro
+    - src/pages/departments/[slug]/staff.astro
+    - src/pages/departments/[slug]/publications.astro
+    - src/content/config.ts
+    - astro.config.mjs
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm news filtering/sorting is department-scoped and newest-first.
+  - Confirm empty state follows UX requirement and links to global news.
+  - Confirm implementation follows DESIGN.md for listing card behavior.
+  - Confirm implementation follows architecture for static department sub-routes.
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate review is completed because routing and DESIGN.md integration are changed.

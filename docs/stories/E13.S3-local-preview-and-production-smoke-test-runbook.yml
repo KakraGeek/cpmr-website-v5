@@ -1,0 +1,46 @@
+id: E13.S3
+epic: E13
+title: Local preview + production smoke test runbook
+status: TODO
+user_story: >
+  As an operator, I want a documented smoke test (clickable URLs and acceptance signals) for production, so that I can verify a deploy quickly.
+acceptance_criteria:
+  - Smoke test checklist covers Home, Clinic, DAU, a Department landing, Search, Footer contact links, sitemap, and robots.
+  - The checklist includes how to capture evidence (screenshots, response codes) for a release record.
+tasks:
+  - Create docs/00_source/smoke_test_checklist.md with routes or URL patterns and expected signals for each area in the acceptance criteria.
+  - Document using npm run preview against a production-like build where applicable, and what to verify on production after upload.
+  - Tie evidence capture to the release-record practice (forward-compatible with E13.S4) without requiring a QA or Scrum Master agent.
+dependencies:
+  - E13.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - docs/00_source/smoke_test_checklist.md
+  files_forbidden:
+    - src/**
+    - public/**
+    - scripts/**
+    - package.json
+    - package-lock.json
+    - pnpm-lock.yaml
+    - yarn.lock
+    - .github/**
+    - astro.config.*
+  verification_commands:
+    - npm run build
+    - npm run preview
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (smoke expectations align with documented UX and layout intent).
+  - Confirm implementation follows architecture (routing and static delivery assumptions in architecture §21 and §24).
+  - Confirm static build still produces a previewable artifact.
+  - CMS-content validation — checklist verifies user-visible content that should originate from src/content or src/data; it must not assume copy hardcoded in templates as the source of truth.
+  - Confirm forbidden path scope was respected.

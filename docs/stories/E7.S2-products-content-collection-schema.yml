@@ -1,0 +1,48 @@
+id: E7.S2
+epic: E7
+title: products content collection schema
+status: TODO
+user_story: >
+  As a content author, I want a typed products collection with category-first IA,
+  so that product information is structured and never drifts toward e-commerce.
+acceptance_criteria:
+  - "Define products collection fields: title, slug, category (capsules | decoctions | ointments | powders | roots | teas), description, usageNotes, safetyDisclaimer, enquiryRoute, image, seo, lastReviewed."
+  - "No price, cartId, or sku fields exposed publicly; no quantity, price, or cart fields."
+  - "npx astro check validates the schema and seed entries."
+  - "Editable product content lives under src/content/products, not hardcoded in Astro templates."
+  - "Schema preserves static Astro output and future Decap CMS compatibility."
+tasks:
+  - "Extend src/content/config.ts with the products collection schema per architecture §10 and PRD §17 (no e-commerce fields)."
+  - "Add or update src/content/products/README.md with category-first authoring guidance."
+  - "Add sample product entries under src/content/products/ covering categories as needed for validation."
+dependencies:
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/content/config.ts
+    - src/content/products/**
+  files_forbidden:
+    - src/pages/**
+    - src/components/**
+    - src/layouts/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden e-commerce fields (price, cartId, sku, quantity, cart) appear in schema or public content.
+  - Confirm final editable product content is in src/content/products and not hardcoded in Astro templates or components.
+  - Confirm Decap CMS compatibility is preserved for the products collection shape.
+  - Confirm implementation follows DESIGN.md where applicable.
+  - Confirm implementation follows docs/03_architecture/04_architecture.md §10 and content/CMS strategy.
+  - Confirm no forbidden files were changed.
+  - Confirm static Astro build passes.
+  - Confirm Architect gate approval is recorded (schema contract change).

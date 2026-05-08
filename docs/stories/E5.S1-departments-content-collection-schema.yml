@@ -1,0 +1,97 @@
+id: E5.S1
+epic: E5
+title: departments content collection schema
+status: TODO
+user_story: >
+  As a content author, I want a typed departments collection, so that every
+  department entry has consistent overview, mandate, contact, and relationship fields.
+acceptance_criteria:
+  - "Define departments schema fields in src/content/config.ts: title, slug, kind (research|non-research), overview, mandate, functions, capabilities, contact (email, phone, location), relatedStaff[], relatedProjects[], relatedPublications[], relatedNews[], seo, lastReviewed, ownerUnit."
+  - "Slug-reference relationship fields are validated against target collections at build/check time."
+  - "Validation failures for missing required fields are surfaced by npx astro check."
+  - "Department content remains editable from src/content only; no editable department content is hardcoded in Astro templates/components."
+  - "Schema design remains compatible with future Decap CMS field mapping and Git-based editorial workflow."
+tasks:
+  - "Update departments collection schema and zod validation in src/content/config.ts."
+  - "Add or update src/content/departments/README.md with required fields and reference rules."
+  - "Create/adjust one sample department content entry in src/content/departments to prove schema validity."
+  - "Run schema and build verification commands and fix any validation errors."
+  - "Capture architect gate evidence for schema change approval."
+dependencies:
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+  - docs/01_planning/02_prd.md
+execution:
+  files_allowed:
+    - src/content/config.ts
+    - src/content/departments/**
+  files_forbidden:
+    - src/pages/**
+    - src/components/**
+    - src/layouts/**
+    - src/data/**
+    - public/**
+  verification_commands:
+    - npx astro check
+    - npm run build
+    - npm run lint
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm departments schema exactly matches required fields and constraints.
+  - Confirm relationship references validate and fail correctly on invalid slugs.
+  - Confirm no editable department content was hardcoded into Astro templates/components.
+  - Confirm changed files are only within allowed paths.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation aligns with docs/02_design/DESIGN.md constraints (no UI drift introduced by this schema story).
+  - Confirm implementation aligns with docs/03_architecture/04_architecture.md and static-first constraints.
+  - Confirm Decap CMS compatibility for departments collection field structure.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm architect gate approval is recorded (required: content schema change).
+  - Confirm build and lint commands pass.
+id: E5.S1
+epic: E5
+title: departments content collection schema
+status: TODO
+user_story: >
+  As a content author, I want a typed departments collection, so that every
+  department entry has consistent overview, mandate, contact, and relationship
+  fields.
+acceptance_criteria:
+  - Schema includes title, slug, kind, overview, mandate, functions, capabilities, contact, relatedStaff, relatedProjects, relatedPublications, relatedNews, seo, lastReviewed, and ownerUnit.
+  - Slug references resolve to related collections at build time.
+  - Missing required fields are surfaced by astro check validation.
+tasks:
+  - Define and export the departments collection schema in src/content/config.ts with required fields and enum constraints for kind.
+  - Add relation/reference validation for related staff, projects, publications, and news slugs.
+  - Add or update author guidance for departments fields and examples in src/content/departments/README.md.
+  - Validate with seeded sample content and fix schema issues surfaced by static checks.
+dependencies:
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/03_architecture/04_architecture.md
+  - docs/01_planning/02_prd.md
+execution:
+  files_allowed:
+    - src/content/config.ts
+    - src/content/departments/**
+  files_forbidden:
+    - src/pages/**
+    - src/components/**
+    - astro.config.mjs
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm departments schema fields exactly match story requirements.
+  - Confirm slug references validate correctly at build/check time.
+  - Confirm implementation follows architecture guidance for collection contracts.
+  - Confirm DESIGN.md validation is not applicable (schema-only change).
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate approval is captured for content schema.

@@ -1,0 +1,45 @@
+id: E12.S7
+epic: E12
+title: Image dimension and weight CI policy
+status: TODO
+user_story: >
+  As a maintainer, I want a content lint that fails the build when an image lacks defined dimensions or exceeds a size budget, so that performance and CLS stay healthy.
+acceptance_criteria:
+  - node scripts/validate-content.mjs (or equivalent) scans public/images/** and content collection assets, failing on missing dimensions or oversize images with configurable thresholds.
+  - Script is wired into CI.
+tasks:
+  - Implement scripts/validate-content.mjs to scan configured image paths and enforce dimension and file-size rules.
+  - Add CI step invoking the script with fail-on-error.
+  - Verify CI fails on an intentionally oversize fixture and passes after correction (per definition of done).
+dependencies:
+  - E0.S3
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - scripts/validate-content.mjs
+    - package.json
+    - package-lock.json
+    - .github/workflows/**
+    - public/images/**
+    - src/content/**
+  files_forbidden:
+    - docs/**
+    - astro.config.mjs
+    - src/pages/**
+    - src/components/**
+  verification_commands:
+    - npm run build
+    - node scripts/validate-content.mjs
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md.
+  - Confirm implementation follows architecture (asset and performance expectations).
+  - Confirm forbidden file validation passed.
+  - Confirm static build passes.
+  - Confirm Architect gate for CI and content-validation tooling alignment with architecture §15 and §24.
+  - Confirm CMS-content validation: image references in collection markdown/frontmatter remain the source of truth; validation targets assets under public/images and collection-linked paths per CMS strategy, not hardcoded component image URLs.

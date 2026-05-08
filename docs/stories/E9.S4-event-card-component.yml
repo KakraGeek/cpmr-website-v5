@@ -1,0 +1,44 @@
+id: E9.S4
+epic: E9
+title: EventCard component (upcoming and past variants)
+status: TODO
+user_story: >
+  As a developer, I want an EventCard with upcoming and past variants, so that listings clearly distinguish lifecycle.
+acceptance_criteria:
+  - Variants upcoming and past are supported.
+  - Status is communicated by both color and label (no color-only signal).
+  - Date and time are always visible.
+tasks:
+  - Implement src/components/cards/EventCard.astro per DESIGN.md EventCard contract.
+  - Support variant prop (or equivalent) for upcoming and past.
+  - Use tokens including color.state.info, space.4, radius.md, elevation.1 per story map.
+  - Ensure status display includes text label and non-color-only cue.
+  - Run npm run build.
+dependencies:
+  - E1.S6
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/components/cards/EventCard.astro
+  files_forbidden:
+    - docs/**
+    - _bmad/**
+    - src/pages/**
+    - src/content/**
+    - src/data/**
+    - public/**
+    - src/content/config.ts
+    - src/lib/content-mappers/events.ts
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md EventCard contract and tokens.
+  - Confirm implementation follows Architecture §17.
+  - Confirm static build passes.
+  - Confirm EventCard contains no hardcoded production event titles, bodies, or venue strings; only props and presentational structure (CMS-safe consumption from parents).

@@ -1,0 +1,56 @@
+id: E10.S5
+epic: E10
+title: Downloads document centre
+status: TODO
+user_story: >
+  As a visitor, I want a downloads page grouped by category with file type and date, so that I can find institutional documents quickly.
+acceptance_criteria:
+  - Route /resources/downloads exists.
+  - Categories include Forms, Reports, Brochures, Policies, and Annual Reports.
+  - Filters by category and owning unit work.
+  - Each row shows title, file type, size, date, and owner unit.
+tasks:
+  - Implement src/pages/resources/downloads.astro loading from getCollection('downloads') only; no hardcoded document listings.
+  - Implement category and owning-unit filters and render rows with DownloadCard per DESIGN.md (list-row or card variants, filename and metadata visible).
+  - Verify file links resolve to paths declared in collection entries; no icon-only actions without filename text.
+  - Run npm run build and npx astro check.
+dependencies:
+  - E10.S2
+  - E1.S6
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/resources/downloads.astro
+    - src/components/cards/DownloadCard.astro
+    - src/content/downloads/**
+  files_forbidden:
+    - docs/**
+    - _bmad/**
+    - src/content/config.ts
+    - src/pages/media/**
+    - src/components/cards/GalleryCard.astro
+    - src/components/content/MediaViewer.client.ts
+    - public/**
+    - src/layouts/**
+    - src/styles/**
+    - src/data/**
+    - src/content/media/**
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (DownloadCard contract; space.3, space.4, radius.md).
+  - Confirm implementation follows Architecture §13.
+  - Confirm static build passes.
+  - Confirm routing for /resources/downloads is reviewed with Architecture (Architect gate).
+  - Confirm no document titles, file metadata, or filter labels are hardcoded as editorial listings; data from src/content/downloads.
+  - Confirm CMS-content scope stays limited to src/content/downloads for download records in this story.
+  - Confirm no broken file links for seeded entries at launch.

@@ -1,0 +1,106 @@
+id: E4.S2
+epic: E4
+title: About overview page
+status: TODO
+user_story: >
+  As a visitor, I want an About overview page summarizing CPMR identity and linking
+  to deeper governance pages, so that I can orient quickly within the section.
+acceptance_criteria:
+  - Route /about exists.
+  - Page summarizes CPMR institutional identity and links to History, Mandate, Vision/Mission, Leadership, Board, Organisational Structure, and Partners.
+  - Page body content is sourced from src/content/pages/about.md with no hardcoded institutional copy in templates/components.
+  - npm run build succeeds with Astro static output compatibility.
+tasks:
+  - Implement or update src/pages/about/index.astro as a presentation-focused template.
+  - Create or update src/content/pages/about.md with validated institutional content and metadata.
+  - Render section navigation links to required about subpages.
+  - Ensure template uses existing design-system primitives (Container, Section, SectionHeader, ButtonLink, Breadcrumbs).
+  - Run build and verify route generation.
+dependencies:
+  - E4.S1
+  - E2.S1
+  - E2.S6
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/about/index.astro
+    - src/content/pages/about.md
+    - src/content/pages/**
+  files_forbidden:
+    - src/content/staff/**
+    - src/content/departments/**
+    - src/content/projects/**
+    - src/content/news/**
+    - src/layouts/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm all required About links are present and correct.
+  - Confirm final editable institutional text is in src/content/pages and not hardcoded in Astro templates/components.
+  - Confirm Astro templates remain presentation-focused with content fetched from collection data.
+  - Confirm Decap CMS future compatibility for page content fields and folder placement.
+  - Confirm implementation follows DESIGN.md component usage and institutional tone guidance.
+  - Confirm implementation follows architecture routing and static build requirements.
+  - Confirm no forbidden files were changed.
+  - Confirm Architect-gate review is completed for route-level change (/about).
+  - Confirm static build passes.
+id: E4.S2
+epic: E4
+title: About overview page
+status: TODO
+user_story: >
+  As a visitor, I want an About overview page summarizing CPMR identity and signposting deeper governance pages, so that I get oriented without leaving the section.
+acceptance_criteria:
+  - Route /about exists.
+  - Page summarizes CPMR institutional identity and links to History, Mandate, Vision/Mission, Leadership, Board, Organisational Structure, and Partners.
+  - Page body content is authored from a pages collection entry with no hardcoded institutional body copy.
+tasks:
+  - Create or update src/pages/about/index.astro to render the About overview route.
+  - Add or update src/content/pages/about.md with approved institutional overview content and metadata.
+  - Wire page links to required About subpages and ensure they are visible and keyboard accessible.
+  - Integrate breadcrumbs and section layout primitives aligned with existing design system components.
+  - Validate build and obtain content-owner factual sign-off.
+dependencies:
+  - E4.S1
+  - E2.S1
+  - E2.S6
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/pages/about/index.astro
+    - src/content/pages/about.md
+    - src/components/common/Breadcrumbs.*
+    - src/components/common/SectionHeader.*
+    - src/components/common/ButtonLink.*
+  files_forbidden:
+    - src/content/staff/**
+    - src/content/services/**
+    - src/content/products/**
+    - src/pages/services/**
+    - src/pages/research/**
+    - astro.config.*
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm route /about renders and contains all required About section links.
+  - Confirm content is sourced from pages collection entry and not hardcoded body copy.
+  - Confirm implementation follows DESIGN.md component and token constraints.
+  - Confirm implementation follows architecture static routing and content sourcing rules.
+  - Confirm static build passes.
+  - Confirm no forbidden files were changed.
+  - Architect gate: confirm route and content integration changes are reviewed by architecture owner.

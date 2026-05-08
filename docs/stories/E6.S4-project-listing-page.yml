@@ -1,0 +1,53 @@
+id: E6.S4
+epic: E6
+title: project listing page
+status: TODO
+user_story: >
+  As a researcher, I want a sortable list of all projects, so that I can scan
+  CPMR's research portfolio.
+acceptance_criteria:
+  - Route /research/projects exists.
+  - All projects are listed and sorted newest-first by status change.
+  - Each project links to /research/projects/[slug].
+  - Department filter chip is available.
+  - Implementation preserves static Astro output and future Decap CMS compatibility.
+tasks:
+  - Implement or update src/pages/research/projects/index.astro to query projects collection and render listing cards.
+  - Apply required sort order and department-chip filter behavior using build-time data.
+  - Ensure each card links to canonical project detail route.
+  - Keep listing content and labels sourced from src/content or src/data where editable.
+dependencies:
+  - E6.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/research/projects/index.astro
+    - src/components/content/**
+    - src/content/projects/**
+    - src/content/departments/**
+    - src/data/research/**
+  files_forbidden:
+    - src/pages/services/**
+    - src/pages/products/**
+    - src/pages/news/**
+    - src/pages/events/**
+    - astro.config.*
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm projects listing is generated from content collections and no final editable content is hardcoded in templates/components.
+  - Confirm department filter chip behavior works with static build-compatible logic.
+  - Confirm editable listing content remains in src/content or src/data and is Decap-compatible.
+  - Confirm implementation follows DESIGN.md card and listing patterns.
+  - Confirm implementation follows architecture routing and content-model rules.
+  - Confirm forbidden files were not modified.
+  - Confirm static Astro build passes.
+  - Confirm Architect gate review completed for route behavior and collection-driven filtering.

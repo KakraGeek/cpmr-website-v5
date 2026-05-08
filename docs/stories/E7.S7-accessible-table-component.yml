@@ -1,0 +1,45 @@
+id: E7.S7
+epic: E7
+title: Accessible Table component
+status: TODO
+user_story: >
+  As a developer, I want a single Table component with data and fees variants and a mobile fallback,
+  so that every fee table on Clinic, DAU, and services renders accessibly.
+acceptance_criteria:
+  - "Variants: data and fees."
+  - "Header cells use th scope=col (or equivalent correct associations)."
+  - "Mobile: rows stack or horizontal scroll with sticky first column; no complex merged cells without accessible fallback."
+  - "Tokenized borders and subtle background per DESIGN.md."
+  - "No row-sorting JavaScript; no pagination."
+tasks:
+  - "Implement or update src/components/content/Table.astro with variant prop for data and fees."
+  - "Apply DESIGN.md Table contract tokens (font.size.sm, space.2, space.3, color.border.default, color.bg.subtle)."
+  - "Implement responsive behavior and verify with basic screen-reader or semantics review."
+dependencies:
+  - E1.S3
+  - E1.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/components/content/Table.astro
+  files_forbidden:
+    - src/content/**
+    - src/pages/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm Table is presentation-only; tabular data is passed in from parents sourced from content collections at page level.
+  - Confirm implementation follows docs/02_design/DESIGN.md Table contract and WCAG-oriented table semantics (PRD accessibility expectations).
+  - Confirm implementation follows docs/03_architecture/04_architecture.md §17 and §18.
+  - Confirm no forbidden files were changed.
+  - Confirm static Astro build passes.
+  - Confirm shared component contract review evidence is recorded (DESIGN.md integration).

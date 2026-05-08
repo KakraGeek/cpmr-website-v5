@@ -1,0 +1,50 @@
+id: E2.S1
+epic: E2
+title: Base Layout.astro with semantic landmarks and skip link
+status: TODO
+user_story: >
+  As a visitor relying on assistive tech, I want every page wrapped in a layout
+  with proper landmarks, a skip link, and global head metadata slots, so that I
+  can navigate quickly and screen readers report regions correctly.
+acceptance_criteria:
+  - header, main with id="main", and footer landmarks are present in the base layout.
+  - Skip link is the first focusable element, appears on focus, and jumps to #main.
+  - Layout provides slots for head metadata, page title, breadcrumbs, and page content.
+  - design-theme.css is imported globally through the layout.
+  - HTML lang is set to en, viewport meta exists, and reduced-motion preferences are respected.
+tasks:
+  - Update src/layouts/Layout.astro to provide semantic landmarks and required slots.
+  - Create or update src/components/common/SkipLink.astro and mount it as the first focusable element.
+  - Ensure global style wiring in src/styles/global.css supports skip link and reduced-motion behavior.
+  - Add or update lightweight checks/manual notes for keyboard-first skip-link validation.
+dependencies:
+  - E1.S2
+  - E1.S3
+  - E1.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/01_planning/02_prd.md
+execution:
+  files_allowed:
+    - src/layouts/Layout.astro
+    - src/components/common/SkipLink.astro
+    - src/styles/global.css
+  files_forbidden:
+    - src/content/**
+    - src/data/navigation/**
+    - src/data/footer/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied with keyboard and screen-reader landmark checks.
+  - Confirm implementation follows DESIGN.md layout, accessibility, and token contracts.
+  - Confirm implementation follows architecture static-first Astro constraints.
+  - Confirm no forbidden files were changed.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm future Decap CMS compatibility is preserved by avoiding hardcoded editable institutional content.
+  - Confirm Architect gate is not required by story map; escalate for Architect review if routing/build/dependency or shared design contracts changed.

@@ -1,0 +1,45 @@
+id: E2.S2
+epic: E2
+title: SiteHeader with default and compact-on-scroll variants
+status: TODO
+user_story: >
+  As a visitor, I want a consistent header that compacts on scroll and stays
+  accessible, so that institutional navigation is always one click away.
+acceptance_criteria:
+  - Header renders logo area, primary navigation slot, and utility navigation slot.
+  - default variant uses tokenized spacing and compact-on-scroll reduces vertical padding after scroll > 80px.
+  - Sticky behavior uses z.sticky token and respects reduced-motion.
+  - Forbidden variants are not implemented, including transparent overlay and center-logo navigation.
+tasks:
+  - Build or update src/components/navigation/SiteHeader.astro with required slots and variants.
+  - Define or refine src/components/navigation/SiteHeader.types.ts for variant typing.
+  - Connect header into layout usage without hardcoding editorial content.
+  - Validate sticky and compact behavior through keyboard and scroll interaction checks.
+dependencies:
+  - E2.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/components/navigation/SiteHeader.astro
+    - src/components/navigation/SiteHeader.types.ts
+    - src/layouts/Layout.astro
+  files_forbidden:
+    - src/content/**
+    - src/data/footer/**
+    - src/pages/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied including sticky and compact-on-scroll behavior.
+  - Confirm implementation follows DESIGN.md SiteHeader contract and token usage.
+  - Confirm implementation follows architecture guidance for Astro component boundaries.
+  - Confirm no forbidden files were changed.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm future Decap CMS compatibility is preserved by keeping templates presentation-focused and avoiding hardcoded editable institutional content.
+  - Confirm Architect gate is not required by story map; escalate for Architect review if shared design contracts introduce routing/build/dependency side effects.

@@ -1,0 +1,45 @@
+id: E12.S2
+epic: E12
+title: XML sitemap generator
+status: TODO
+user_story: >
+  As a search engine, I want a sitemap.xml enumerating every public page, so that indexing is complete.
+acceptance_criteria:
+  - "@astrojs/sitemap is integrated or a hand-rolled equivalent publishes sitemap.xml."
+  - Sitemap is available at /sitemap.xml and includes routes generated from collections.
+  - 404 and draft entries are excluded from the sitemap.
+tasks:
+  - Add @astrojs/sitemap (or equivalent) in astro.config.mjs and configure site origin.
+  - Ensure sitemap generation includes all public collection routes and excludes drafts and the 404 page.
+  - Optionally add src/lib/seo/sitemap.ts only if custom filtering or URL logic is required.
+  - Verify sitemap via build and local preview curl.
+dependencies:
+  - E12.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - astro.config.mjs
+    - src/lib/seo/sitemap.ts
+    - package.json
+    - package-lock.json
+  files_forbidden:
+    - src/content/**
+    - src/pages/**
+    - public/documents/**
+    - docs/**
+  verification_commands:
+    - npm run build
+    - npm run preview
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md.
+  - Confirm implementation follows architecture.
+  - Confirm forbidden file validation passed.
+  - Confirm static build passes.
+  - Confirm Architect gate for build configuration and routing integration (sitemap aligns with collection-driven URLs and static output).
+  - Confirm CMS-content validation: sitemap URLs reflect published collection entries only (no hardcoded page lists that bypass content architecture); drafts excluded per CMS/decap-ready rules.

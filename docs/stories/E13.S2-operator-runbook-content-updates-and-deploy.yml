@@ -1,0 +1,45 @@
+id: E13.S2
+epic: E13
+title: Operator runbook for content updates and deploy
+status: TODO
+user_story: >
+  As a non-specialist operator, I want a step-by-step runbook for updating content and deploying to shared hosting, so that I can run the lifecycle without engineering help.
+acceptance_criteria:
+  - docs/00_source/operator_runbook.md covers pulling latest content, running build, validating output, uploading to shared hosting (FTP/SFTP), and rollback steps.
+  - The runbook includes screenshots or numbered steps suitable for a non-specialist.
+tasks:
+  - Create docs/00_source/operator_runbook.md with the sections and steps required by the acceptance criteria.
+  - Align content-update steps with the repo content model (collections under src/content and structured data under src/data) and Decap-ready workflows per the content architecture doc.
+  - Ensure the runbook references npm run build and the dist validation approach delivered in E13.S1 without duplicating CI secrets or out-of-scope automation.
+dependencies:
+  - E13.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - docs/00_source/operator_runbook.md
+  files_forbidden:
+    - src/**
+    - public/**
+    - scripts/**
+    - package.json
+    - package-lock.json
+    - pnpm-lock.yaml
+    - yarn.lock
+    - .github/**
+    - astro.config.*
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (runbook does not prescribe UI changes that contradict DESIGN.md).
+  - Confirm implementation follows architecture (operator workflow and shared hosting per architecture §21).
+  - Confirm static Astro output and shared-hosting assumptions remain consistent with the documented deployment contract.
+  - CMS-content validation — runbook directs editors to src/content and src/data (and future Decap collections) for editable material; it must not instruct hardcoding institutional or page copy in Astro templates or presentation-only components.
+  - Confirm forbidden path scope was respected.

@@ -1,0 +1,93 @@
+id: E1.S5
+epic: E1
+title: Implement ButtonLink primitive variants
+status: TODO
+user_story: >
+  As a developer, I want a single ButtonLink primitive with approved variants,
+  so all site CTAs stay accessible and design-contract compliant.
+acceptance_criteria:
+  - ButtonLink renders as a link and supports href, aria-label, and optional icon content.
+  - Allowed variants are exactly primary, secondary, tertiary, and text.
+  - Focus and spacing/radius/weight styling uses required token mappings.
+  - Disabled state behavior is defined accessibly.
+  - Implementation preserves Astro static output compatibility and future Decap CMS compatibility.
+tasks:
+  - Create ButtonLink component with strict variant union and contract-compliant styling.
+  - Add associated type definitions for props and variant safety.
+  - Implement keyboard-visible focus behavior based on focus tokens.
+  - Validate variant behavior on a temporary preview and remove preview before completion.
+dependencies:
+  - E1.S3
+  - E1.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/components/common/ButtonLink.astro
+    - src/components/common/ButtonLink.types.ts
+    - src/components/common/README.md
+  files_forbidden:
+    - src/pages/**
+    - src/content/**
+    - src/data/**
+    - public/documents/**
+    - public/images/**
+  verification_commands:
+    - npm run build
+    - npm run typecheck
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm ButtonLink variants and token usage match DESIGN.md contract.
+  - Confirm keyboard focus visibility and accessibility behavior.
+  - Confirm implementation follows architecture static-first constraints.
+  - Confirm future Decap CMS compatibility is preserved (presentation-only component change).
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+id: E1.S5
+epic: E1
+title: Implement ButtonLink primitive with four variants
+status: TODO
+user_story: >
+  As a developer, I want a token-compliant ButtonLink primitive with approved
+  variants so all CTAs remain accessible and consistent across the site.
+acceptance_criteria:
+  - ButtonLink supports only primary, secondary, tertiary, and text variants.
+  - Component renders as an anchor and supports href, aria-label, and optional icon slot.
+  - Focus-visible styling uses approved focus ring and elevation tokens.
+  - Disabled behavior is defined with accessible semantics.
+tasks:
+  - Create or update src/components/common/ButtonLink.astro with typed variant props.
+  - Create or update ButtonLink type definitions for variant safety.
+  - Implement keyboard-visible focus behavior and aria-disabled handling.
+  - Validate all variants render without introducing unapproved styles.
+dependencies:
+  - E1.S3
+  - E1.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/02_design/03_ux_blueprint.md
+execution:
+  files_allowed:
+    - src/components/common/ButtonLink.astro
+    - src/components/common/ButtonLink.types.ts
+    - src/components/common/README.md
+  files_forbidden:
+    - src/content/**
+    - src/pages/**
+    - src/components/navigation/**
+    - astro.config.mjs
+    - tailwind.config.mjs
+  verification_commands:
+    - npm run build
+    - npm run typecheck
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm ButtonLink variants and interactions comply with DESIGN.md.
+  - Confirm implementation follows architecture accessibility strategy.
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate is not required for this story per story map.

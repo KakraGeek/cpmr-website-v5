@@ -1,0 +1,55 @@
+id: E12.S4
+epic: E12
+title: Structured metadata for news, events, publications, projects
+status: TODO
+user_story: >
+  As a search engine or aggregator, I want JSON-LD schema.org structured data for editorial content types, so that rich results work.
+acceptance_criteria:
+  - News pages emit Article or NewsArticle JSON-LD derived from collection data.
+  - Events emit Event JSON-LD with date and location from collection data.
+  - Publications emit ScholarlyArticle JSON-LD with citation fields from collection data.
+  - Projects emit Project or ResearchProject JSON-LD from collection data where supported.
+  - JSON-LD validates in Schema.org or Google Rich Results manual spot checks.
+  - No fake authorship or rating data is invented.
+tasks:
+  - Implement src/lib/seo/structured-data.ts builders that accept typed collection entry data only.
+  - Integrate JSON-LD script output into news, events, publications, and projects page templates using data from collections.
+  - Spot-check one URL per type with Rich Results Test and record evidence for reviewers.
+dependencies:
+  - E12.S1
+  - E6.S1
+  - E6.S2
+  - E8.S1
+  - E9.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/lib/seo/structured-data.ts
+    - src/layouts/**/*.astro
+    - src/pages/**/*.astro
+    - src/content/config.ts
+    - src/content/**/*.md
+    - src/content/**/*.mdx
+  files_forbidden:
+    - astro.config.mjs
+    - public/documents/**
+    - scripts/**
+    - .github/workflows/**
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md.
+  - Confirm implementation follows architecture.
+  - Confirm forbidden file validation passed.
+  - Confirm static build passes.
+  - Confirm Architect gate for collection schemas and routing (JSON-LD fields align with content model and Decap-ready sources).
+  - Confirm CMS-content validation: all JSON-LD facts come from src/content (or src/data) entries; Astro templates only map fields to schema output with no hardcoded institutional or research text.
+  - Confirm CMS-content validation: if repository routes or collection folders differ, narrow or adjust execution.files_allowed to the actual paths before merge.

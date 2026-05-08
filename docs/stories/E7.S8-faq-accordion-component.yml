@@ -1,0 +1,45 @@
+id: E7.S8
+epic: E7
+title: FAQAccordion component
+status: TODO
+user_story: >
+  As a visitor, I want an accessible FAQ accordion, so that I can find answers without
+  scrolling through walls of text.
+acceptance_criteria:
+  - "Variants: single-open and multi-open (services use single-open)."
+  - "Uses native details and summary or an ARIA-compliant custom pattern."
+  - "No hover-to-reveal; full keyboard support."
+  - "No animated content shifts that violate prefers-reduced-motion."
+  - "FAQ question and answer text are supplied by parent routes from content; component does not embed institutional FAQ copy as final hardcoded content."
+tasks:
+  - "Implement or update src/components/content/FAQAccordion.astro supporting single-open and multi-open modes."
+  - "Apply DESIGN.md FAQAccordion spacing, radius, and border tokens."
+  - "Verify keyboard operation and reduced-motion behavior."
+dependencies:
+  - E1.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/components/content/FAQAccordion.astro
+  files_forbidden:
+    - src/content/**
+    - src/pages/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm FAQ entries are passed from content collections in consuming pages, not hardcoded as final institutional text inside the component.
+  - Confirm Decap CMS compatibility is preserved when FAQ data is authored in content frontmatter or markdown.
+  - Confirm implementation follows docs/02_design/DESIGN.md FAQAccordion contract.
+  - Confirm implementation follows docs/03_architecture/04_architecture.md §16 and §18.
+  - Confirm no forbidden files were changed.
+  - Confirm static Astro build passes.
+  - Confirm shared component contract review evidence is recorded (DESIGN.md integration).

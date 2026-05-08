@@ -1,0 +1,59 @@
+id: E3-S05
+epic: E3
+title: Research highlights strip with ResearchHighlightCard
+status: TODO
+user_story: >
+  As a researcher or partner, I want featured research items on the
+  homepage, so that I can discover ongoing CPMR projects and recent
+  publications.
+acceptance_criteria:
+  - A content mapper pulls top N items where the `featured` flag is set to `true` from the existing `projects` and `publications` collections.
+  - The `ResearchHighlightCard` component exposes `project` and `publication` variants and the strip renders the correct variant per item.
+  - Each card links to its respective detail page using the canonical slug from the source collection.
+  - When zero featured items exist across both collections, the entire section is omitted (no stub, no placeholder card).
+  - All card copy (title, summary, metadata) is read from collection records via the mapper and never hardcoded in the Astro template.
+tasks:
+  - Implement `src/lib/content-mappers/research-highlights.ts` to read `projects` and `publications` collections, filter on the `featured` flag set to `true`, and return a typed unified list with `variant` discriminator and detail href.
+  - Implement `src/components/cards/ResearchHighlightCard.astro` honoring the DESIGN.md `ResearchHighlightCard` contract and tokens (`radius.lg`, `space.4`, `font.size.lg`, `elevation.1`) with `project` and `publication` variants.
+  - Implement `src/components/content/ResearchHighlights.astro` to consume the mapper and render the strip, returning no markup when the list is empty.
+  - Wire detail links per architecture section 9 (canonical slug references for projects and publications).
+  - Verify build-time-only data access; no runtime fetch or SSR dependency is introduced.
+dependencies:
+  - E1-S06
+  - E6-S01
+  - E6-S02
+context_files:
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+  - docs/04_stories/05_story_map.md
+execution:
+  files_allowed:
+    - src/components/cards/ResearchHighlightCard.astro
+    - src/components/content/ResearchHighlights.astro
+    - src/lib/content-mappers/research-highlights.ts
+  files_forbidden:
+    - src/content/**
+    - src/content/config.ts
+    - src/pages/**
+    - src/layouts/**
+    - src/components/layout/**
+    - public/**
+    - astro.config.mjs
+    - astro.config.ts
+    - package.json
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied (featured filter, both variants, slug-based links, full omission on empty, no auto-rotation, no image-only cards).
+  - Confirm no forbidden files were changed and the `projects` / `publications` collection schemas (owned by E6) were not modified.
+  - Confirm DESIGN.md `ResearchHighlightCard` contract and tokens (`radius.lg`, `space.4`, `font.size.lg`, `elevation.1`) are honored.
+  - Confirm implementation aligns with architecture section 9 and the content architecture publications strategy (section 17) and relationships rule (section 10).
+  - Confirm Astro static output and shared-hosting compatibility are preserved (build-time mapping only; no SSR, no runtime fetch).
+  - Confirm card copy is read from `src/content/projects` and `src/content/publications` via the mapper and is not hardcoded in any Astro template.
+  - Confirm `ResearchHighlightCard.astro` and `ResearchHighlights.astro` remain presentation-focused and consume props only, preserving future Decap CMS compatibility.
+  - Confirm seeded featured items render with correct variants; with no featured items, the section is fully absent from output.
+  - Confirm `npm run build` and `npx astro check` both pass.

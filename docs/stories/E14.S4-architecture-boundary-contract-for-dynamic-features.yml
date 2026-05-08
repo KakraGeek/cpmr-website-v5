@@ -1,0 +1,53 @@
+id: E14.S4
+epic: E14
+title: Architecture boundary contract for dynamic features
+status: TODO
+user_story: >
+  As a future implementer, I want a checklist/contract that any dynamic feature must satisfy before merging into the repo, so that the static MVP cannot accidentally regress.
+acceptance_criteria:
+  - docs/00_source/dynamic_feature_contract.md lists pre-merge checks including keeps output 'static', no DB client in src/, no SSR-only API in MVP routes, deploys still produce a static dist/.
+  - CI policy referenced (E13.S1 validator) enforces what can be enforced automatically.
+tasks:
+  - Author docs/00_source/dynamic_feature_contract.md with the pre-merge checklist aligned to architecture §23, §24, §27 and story map guardrails (no actual dynamic features in this story).
+  - Reference the E13.S1 dist/build validation and CI policy for automatable enforcement.
+  - Add a cross-link from the repository README.md to dynamic_feature_contract.md per definition of done.
+dependencies:
+  - E13.S1
+  - E14.S3
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+  - docs/00_source/future_app_layer_separation.md
+execution:
+  files_allowed:
+    - docs/00_source/dynamic_feature_contract.md
+    - README.md
+  files_forbidden:
+    - src/**
+    - public/**
+    - scripts/**
+    - .github/**
+    - astro.config.*
+    - package.json
+    - docs/01_planning/**
+    - docs/02_design/**
+    - docs/03_architecture/**
+    - docs/04_stories/**
+    - docs/stories/**
+    - docs/00_source/cms_setup.md
+    - docs/00_source/cms_field_map.md
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (README link text only; no component or token changes).
+  - Confirm implementation follows architecture (§23, §24, §27; static dist and MVP routing constraints).
+  - Architect gate — contract document approved and consistent with E13.S1 CI/dist validation; reviewed for deployment and static-output regressions.
+  - Confirm static Astro output compatibility is preserved.
+  - CMS-content validation — contract reinforces that institutional content stays in src/content or src/data and templates remain presentation-focused; no new hardcoded editorial copy introduced in src/.
+  - Confirm forbidden path scope was respected.

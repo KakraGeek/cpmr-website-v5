@@ -1,0 +1,46 @@
+id: E6.S2
+epic: E6
+title: publications content collection schema
+status: TODO
+user_story: >
+  As a content author, I want a typed publications collection with citation fields,
+  so that the publications library renders consistently.
+acceptance_criteria:
+  - Define a typed publications collection schema with fields: title, slug, authors[], year, source/journal, doi, fileLink, abstract, departments[] (slug refs), projects[] (slug refs), topics[], featured (bool), seo, lastReviewed.
+  - Seed publication entries validate with npx astro check.
+  - Schema preserves static Astro build compatibility and future Decap CMS compatibility.
+tasks:
+  - Update publications schema in src/content/config.ts with all required citation and relationship fields.
+  - Add or update schema usage guidance in src/content/publications/README.md.
+  - Add or validate at least one seed entry in src/content/publications/ to satisfy schema checks.
+  - Validate relationship arrays use slug references suitable for cross-link resolution.
+dependencies:
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/content/config.ts
+    - src/content/publications/**
+  files_forbidden:
+    - src/pages/**
+    - src/components/**
+    - src/layouts/**
+    - astro.config.*
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm publications schema includes all required citation fields with no omissions.
+  - Confirm content is stored in src/content or src/data and no final editable content is hardcoded in Astro templates/components.
+  - Confirm Decap CMS compatibility is preserved for publications collection structure.
+  - Confirm implementation follows DESIGN.md where applicable.
+  - Confirm implementation follows architecture and research/publication schema contracts.
+  - Confirm forbidden files were not modified.
+  - Confirm static Astro build passes.
+  - Confirm Architect gate approval is recorded (schema contract change).

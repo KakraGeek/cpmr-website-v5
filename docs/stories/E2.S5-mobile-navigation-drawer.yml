@@ -1,0 +1,51 @@
+id: E2.S5
+epic: E2
+title: MobileNavigation full-screen drawer with grouped accordion
+status: TODO
+user_story: >
+  As a mobile visitor, I want a full-screen navigation drawer with pinned
+  high-intent actions and grouped accordion navigation, so that I can move
+  through the site without losing orientation.
+acceptance_criteria:
+  - Drawer opens from a hamburger trigger with aria-expanded and an accessible label.
+  - Search, Clinic, DAU, and Contact are pinned at the top of the drawer.
+  - Grouped accordion mirrors mega navigation structure with single-open behavior.
+  - Body scroll locks while open, focus is trapped, Escape closes, and backdrop click closes.
+  - Tap targets are at least 44px and reduced-motion behavior is respected.
+tasks:
+  - Implement or update src/components/navigation/MobileNavigation.astro drawer structure and accessibility attributes.
+  - Implement or update src/components/navigation/MobileDrawer.client.ts for minimal island interaction behavior.
+  - Reuse typed navigation data contracts so mobile groups remain data-driven.
+  - Validate touch targets, focus trap, and close mechanisms in responsive/mobile testing.
+dependencies:
+  - E2.S2
+  - E2.S3
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/components/navigation/MobileNavigation.astro
+    - src/components/navigation/MobileDrawer.client.ts
+    - src/data/navigation/primary.ts
+    - src/data/navigation/utility.ts
+  files_forbidden:
+    - src/content/**
+    - src/data/footer/**
+    - src/pages/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied on mobile breakpoints and keyboard-accessible flows.
+  - Confirm implementation follows DESIGN.md MobileNavigation contract and forbidden variant constraints.
+  - Confirm implementation follows architecture guidance for minimal client islands in static Astro.
+  - Confirm no forbidden files were changed.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm editable mobile navigation labels/links are sourced from src/data and not hardcoded in templates/components.
+  - Confirm files_changed remain within narrow mobile navigation and related data paths for future Decap CMS compatibility.
+  - Confirm Architect gate is not required by story map; escalate for Architect review if interaction implementation changes shared dependency, routing, or build behavior.

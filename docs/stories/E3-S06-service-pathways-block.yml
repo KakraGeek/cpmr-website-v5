@@ -1,0 +1,57 @@
+id: E3-S06
+epic: E3
+title: Service pathways block with Clinic and DAU prioritized
+status: TODO
+user_story: >
+  As a visitor needing services, I want service pathway cards on the
+  homepage with Clinic and DAU prioritized, so that the highest-intent
+  journeys are reachable in one click.
+acceptance_criteria:
+  - Service entries are sourced from the existing `services` content collection and rendered through `ServiceCard`.
+  - The `ServiceCard` `priority` variant is used for Clinic and DAU; the `standard` variant is used for all other services.
+  - Layout is single column on mobile, and a two-row grid on tablet/desktop with priority cards (Clinic, DAU) in the top row.
+  - No pricing badges, no fee callouts, and no e-commerce-style affordances are introduced as hero visuals.
+  - All card copy (label, summary, link) is read from collection records and never hardcoded in the Astro template.
+tasks:
+  - Implement `src/components/cards/ServiceCard.astro` honoring the DESIGN.md `ServiceCard` contract and tokens (`radius.lg`, `space.4`, `color.bg.canvas`, `elevation.1`) with `priority` and `standard` variants.
+  - Implement `src/components/content/ServicePathways.astro` to read the `services` collection, mark Clinic and DAU as `priority` (others `standard`), and render the prioritized grid.
+  - Sort/place cards so Clinic and DAU occupy the top row at tablet/desktop breakpoints; ensure single-column stacking at mobile.
+  - Wire each card to its canonical service detail route from collection slug.
+  - Verify build-time-only data access; no runtime fetch or SSR dependency is introduced.
+dependencies:
+  - E1-S06
+  - E7-S01
+context_files:
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+  - docs/04_stories/05_story_map.md
+execution:
+  files_allowed:
+    - src/components/cards/ServiceCard.astro
+    - src/components/content/ServicePathways.astro
+  files_forbidden:
+    - src/content/**
+    - src/content/config.ts
+    - src/pages/**
+    - src/layouts/**
+    - src/components/layout/**
+    - src/data/**
+    - public/**
+    - astro.config.mjs
+    - astro.config.ts
+    - package.json
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied (priority variant for Clinic and DAU, standard for others, top-row priority placement, single-column mobile, no pricing/cart UI).
+  - Confirm no forbidden files were changed and the `services` collection schema (owned by E7-S01) was not modified.
+  - Confirm DESIGN.md `ServiceCard` contract and tokens (`radius.lg`, `space.4`, `color.bg.canvas`, `elevation.1`) are honored.
+  - Confirm implementation aligns with architecture section 10 and the content architecture services rules (section 10 / section 14 homepage strategy).
+  - Confirm Astro static output and shared-hosting compatibility are preserved (build-time read only; no SSR, no runtime fetch).
+  - Confirm service copy is read from `src/content/services` and is not hardcoded in any Astro template.
+  - Confirm `ServiceCard.astro` and `ServicePathways.astro` remain presentation-focused and consume props only, preserving future Decap CMS compatibility.
+  - Confirm `npm run build` and `npx astro check` both pass.

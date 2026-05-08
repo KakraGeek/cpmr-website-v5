@@ -1,0 +1,50 @@
+id: E12.S8
+epic: E12
+title: Reduced-motion support audit
+status: TODO
+user_story: >
+  As a visitor with motion sensitivity, I want all transforms and parallax disabled when prefers-reduced-motion reduce is set, so that I am not exposed to unnecessary motion.
+acceptance_criteria:
+  - Global stylesheet contains a prefers-reduced-motion reduce media block disabling non-essential transitions.
+  - SiteHeader compact-on-scroll, MobileNavigation drawer, and MegaNavigation open behaviors respect the rule.
+  - Manual audit with macOS or Windows reduced-motion toggle confirms instant transitions.
+  - No JavaScript motion overrides contradict OS settings.
+  - Audit log is committed with the change and reviewer confirms.
+tasks:
+  - Update src/styles/global.css with prefers-reduced-motion rules per DESIGN.md motion guidance.
+  - Adjust SiteHeader, MobileNavigation, and MegaNavigation styles or behavior so motion respects reduced-motion settings.
+  - Run OS-level reduced-motion manual checks and commit a short audit log with findings.
+dependencies:
+  - E2.S2
+  - E2.S4
+  - E2.S5
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/styles/global.css
+    - src/components/layout/SiteHeader.astro
+    - src/components/layout/MobileNavigation.astro
+    - src/components/layout/MegaNavigation.astro
+  files_forbidden:
+    - docs/**
+    - public/documents/**
+    - astro.config.mjs
+    - scripts/**
+    - .github/workflows/**
+    - src/content/**
+    - src/data/**
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (motion and accessibility rules, including §12).
+  - Confirm implementation follows architecture (accessibility §18).
+  - Confirm forbidden file validation passed.
+  - Confirm static build passes.
+  - Confirm Architect gate for DESIGN.md integration (motion behavior matches documented tokens and accessibility expectations).

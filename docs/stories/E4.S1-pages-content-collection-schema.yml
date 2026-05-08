@@ -1,0 +1,87 @@
+id: E4.S1
+epic: E4
+title: pages content collection schema
+status: TODO
+user_story: >
+  As a content author, I want a typed pages collection schema, so that institutional
+  static pages have consistent metadata and validation.
+acceptance_criteria:
+  - Schema in src/content/config.ts defines pages with title, slug, summary, lastReviewed, ownerUnit, status (draft|review|published), seo block, and body.
+  - A sample pages entry validates with npx astro check.
+  - npm run build succeeds with static output compatibility preserved.
+tasks:
+  - Add or update the pages schema in src/content/config.ts with typed fields and validation constraints.
+  - Create or update src/content/pages/README.md documenting required frontmatter and status workflow.
+  - Add one sample page entry under src/content/pages to verify schema validation and rendering contract.
+  - Run validation and build commands and capture pass/fail results.
+dependencies:
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/content/config.ts
+    - src/content/pages/**
+  files_forbidden:
+    - src/pages/**
+    - src/components/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm pages schema fields and status enum match story requirements exactly.
+  - Confirm final editable page content resides in src/content/pages and not in Astro templates.
+  - Confirm Decap CMS future compatibility is preserved for pages collection structure and frontmatter.
+  - Confirm implementation follows DESIGN.md constraints for non-visual schema work (no unintended UI drift).
+  - Confirm implementation follows docs/03_architecture/04_architecture.md static-output contract.
+  - Confirm implementation follows docs/03_architecture/05_content_architecture_and_cms_strategy.md collection rules.
+  - Confirm no forbidden files were changed.
+  - Confirm Architect gate approval is recorded (required: content schema change).
+  - Confirm static build passes.
+id: E4.S1
+epic: E4
+title: pages content collection schema
+status: TODO
+user_story: >
+  As a content author, I want a typed pages collection schema, so that institutional static pages have consistent metadata and validation.
+acceptance_criteria:
+  - Schema in src/content/config.ts defines pages with title, slug, summary, lastReviewed, ownerUnit, status (draft|review|published), seo block, and body.
+  - npx astro check validates entries for the pages collection.
+  - Sample pages entry validates and can be rendered through the site build.
+tasks:
+  - Add or update the pages collection schema in src/content/config.ts with all required fields and enum validation for status.
+  - Create or update src/content/pages/README.md with required frontmatter contract and authoring guidance.
+  - Add a sample pages entry under src/content/pages/ to verify schema validation and build rendering.
+  - Run validation commands and capture evidence for schema and static build success.
+dependencies:
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/content/config.ts
+    - src/content/pages/**
+  files_forbidden:
+    - src/pages/**
+    - src/components/**
+    - src/layouts/**
+    - src/data/**
+    - public/**
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm schema fields exactly match the story requirements for pages.
+  - Confirm pages entries pass npx astro check.
+  - Confirm static build passes and outputs dist without SSR-only dependency.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows architecture collection-model rules.
+  - Architect gate: obtain architecture approval for new content collection schema before completion.

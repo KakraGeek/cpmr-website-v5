@@ -1,0 +1,58 @@
+id: E11.S1
+epic: E11
+title: Search index aggregation pipeline (build step)
+status: TODO
+user_story: >
+  As a visitor, I want search to work without a backend, so that the site stays static and shared-hosting compatible.
+acceptance_criteria:
+  - scripts/build-search-index.mjs (or src/lib/search/build-index.ts) reads all collections (departments, staff, services, projects, publications, downloads, products, news, events, announcements, pages) and writes public/search-index.json.
+  - Index entries include id, type, title, summary, url, optional category/tags.
+  - Build is integrated into npm run build (pre-step).
+  - Index size budget documented (warn if > 1 MB).
+tasks:
+  - Implement the build-time indexer per story map paths (scripts/build-search-index.mjs and/or src/lib/search/build-index.ts).
+  - Emit public/search-index.json with id, type, title, summary, url, and optional category/tags for each entry.
+  - Wire the indexer into npm run build as a pre-step (package.json and/or astro.config.mjs as needed).
+  - Document the index size budget and implement a warning when output exceeds 1 MB.
+dependencies:
+  - E4.S1
+  - E5.S1
+  - E5.S2
+  - E6.S1
+  - E6.S2
+  - E7.S1
+  - E7.S2
+  - E8.S1
+  - E8.S2
+  - E9.S1
+  - E10.S1
+  - E10.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - scripts/build-search-index.mjs
+    - src/lib/search/build-index.ts
+    - package.json
+    - astro.config.mjs
+    - public/search-index.json
+  files_forbidden:
+    - src/components/**
+    - src/pages/**
+    - src/layouts/**
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (build step has no visual UI; no new design-token misuse in unrelated areas).
+  - Confirm implementation follows architecture (static, serverless search index; Architecture §14, §24).
+  - Confirm static build passes and dist includes search-index.json after build.
+  - Confirm Architect gate from story map is satisfied (architecture sign-off for search indexing).
+  - Confirm index records are derived only from collection-backed sources under src/content (and src/data where applicable); no hardcoded institutional page bodies or faux result rows in the indexer.
+  - Confirm Astro output mode remains static-site compatible (no SSR-only or runtime API dependency for the index artifact).

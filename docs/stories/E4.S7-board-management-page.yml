@@ -1,0 +1,110 @@
+id: E4.S7
+epic: E4
+title: Board Management page
+status: TODO
+user_story: >
+  As a policymaker, I want board and management profiles where verified, so that
+  governance information is transparent.
+acceptance_criteria:
+  - Route /about/board or approved /about/governance route exists.
+  - Only verified board/management profiles render; no empty or placeholder cards are shown.
+  - Profile data is sourced from src/content/staff entries and not hardcoded in templates/components.
+  - Content-owner sign-off is documented for published profiles.
+  - npm run build succeeds with static output compatibility preserved.
+tasks:
+  - Implement or update governance route template (src/pages/about/board.astro or approved equivalent).
+  - Create or update only verified board/management entries in src/content/staff.
+  - Add filtering logic so unverified profiles are excluded from rendering.
+  - Ensure StaffCard-based presentation remains component-driven and template copy is minimal.
+  - Run build and validation checks.
+dependencies:
+  - E4.S1
+  - E5.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/about/board.astro
+    - src/pages/about/governance.astro
+    - src/content/staff/**
+    - src/content/config.ts
+  files_forbidden:
+    - src/content/pages/**
+    - src/content/departments/**
+    - src/content/news/**
+    - src/layouts/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm only verified board/management records render and no placeholder cards appear.
+  - Confirm final editable staff content is in src/content/staff and not hardcoded in Astro templates/components.
+  - Confirm Astro templates remain presentation-focused and data-driven.
+  - Confirm Decap CMS future compatibility for governance/staff content editing.
+  - Confirm implementation follows DESIGN.md StaffCard and institutional page standards.
+  - Confirm implementation follows architecture route/static-output and content-collection constraints.
+  - Confirm sensitive governance content owner sign-off is recorded.
+  - Confirm no forbidden files were changed.
+  - Confirm Architect-gate review is completed for route-level change (/about/board or /about/governance).
+  - Confirm static build passes.
+id: E4.S7
+epic: E4
+title: Board / Management page
+status: TODO
+user_story: >
+  As a policymaker, I want board and management profiles where verified, so that governance is transparent.
+acceptance_criteria:
+  - Route /about/board exists or /about/governance is used based on content-owner decision.
+  - Page renders verified board/management profiles only.
+  - Missing or unverified profiles are not shown as empty placeholders.
+  - Content owner has signed off on governance profile accuracy.
+tasks:
+  - Create or update board/governance route page in src/pages/about/ with final path agreed by content owner.
+  - Add or update verified board/management entries in src/content/staff/ with appropriate governance role tags.
+  - Implement filtering to exclude unverified or incomplete profiles from rendering.
+  - Ensure UI avoids empty cards and preserves accessible list structure.
+  - Run build and capture content-owner governance approval.
+dependencies:
+  - E4.S1
+  - E5.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/pages/about/board.astro
+    - src/pages/about/governance.astro
+    - src/content/staff/**
+    - src/components/cards/StaffCard.*
+    - src/lib/content-mappers/**
+  files_forbidden:
+    - src/pages/services/**
+    - src/pages/research/**
+    - src/content/services/**
+    - src/content/products/**
+    - src/lib/search/**
+    - astro.config.*
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm route decision (/about/board or /about/governance) is documented and implemented.
+  - Confirm only verified profiles render and no placeholder names/cards appear.
+  - Confirm content-owner governance sign-off is documented.
+  - Confirm implementation follows DESIGN.md StaffCard and token constraints.
+  - Confirm implementation follows architecture profile-routing and content-model rules.
+  - Confirm static build passes.
+  - Confirm no forbidden files were changed.
+  - Architect gate: confirm route/content relationship changes are reviewed for architecture compliance.

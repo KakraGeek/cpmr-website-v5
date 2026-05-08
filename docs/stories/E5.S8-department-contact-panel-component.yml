@@ -1,0 +1,113 @@
+id: E5.S8
+epic: E5
+title: department contact panel component
+status: TODO
+user_story: >
+  As a visitor, I want a consistent department contact panel on every department
+  surface, so that I can always reach the unit.
+acceptance_criteria:
+  - "Create reusable DepartmentContactPanel.astro that reads department contact fields from collection data."
+  - "Render phone, email, and location with accessible tel: and mailto: links where values exist."
+  - "Use panel consistently on department landing, staff, publications, and news routes."
+  - "Handle incomplete contact data gracefully without broken UI; surface build warning for content-owner follow-up."
+  - "Component remains presentation-focused with content sourced from src/content or src/data, with no hardcoded final institutional contact text."
+  - "Implementation remains compatible with future Decap CMS editing of contact fields."
+tasks:
+  - "Create or update src/components/content/DepartmentContactPanel.astro."
+  - "Add/adjust props and data mapping for optional contact-field rendering."
+  - "Integrate panel into all four department route templates."
+  - "Ensure accessibility semantics and link formatting."
+  - "Run build and manual render checks for complete and incomplete contact records."
+dependencies:
+  - E5.S1
+  - E5.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/components/content/DepartmentContactPanel.astro
+    - src/pages/departments/[slug]/index.astro
+    - src/pages/departments/[slug]/staff.astro
+    - src/pages/departments/[slug]/publications.astro
+    - src/pages/departments/[slug]/news.astro
+    - src/content/departments/**
+  files_forbidden:
+    - src/pages/services/**
+    - src/pages/products/**
+    - src/pages/news/**
+    - src/pages/events/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+    - npx astro check
+    - npm run lint
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm panel renders consistently across all four department routes.
+  - Confirm tel/mailto links and accessibility semantics are correct.
+  - Confirm incomplete contact data is handled gracefully with non-blocking warning behavior.
+  - Confirm no editable contact content is hardcoded in templates/components.
+  - Confirm changed files are only within allowed paths.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows docs/02_design/DESIGN.md Card/contact presentation rules.
+  - Confirm implementation follows docs/03_architecture/04_architecture.md and static-first content rules.
+  - Confirm Decap CMS compatibility for editing department contact fields.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm build and lint commands pass.
+id: E5.S8
+epic: E5
+title: Department contact panel component
+status: TODO
+user_story: >
+  As a visitor, I want a consistent department contact panel on every department
+  surface, so that I can always reach the unit.
+acceptance_criteria:
+  - Reusable DepartmentContactPanel component reads from department contact fields.
+  - Phone, email, and location are rendered with tel and mailto links where applicable.
+  - Panel renders consistently on landing, staff, publications, and news routes.
+  - Incomplete contact data is hidden gracefully and triggers a build-time warning to content owners.
+tasks:
+  - Create or update DepartmentContactPanel component to consume department contact fields.
+  - Implement accessible tel/mailto link rendering and location display.
+  - Integrate panel consistently in all four department route surfaces.
+  - Add build-time warning behavior for incomplete contact data while preserving static build compatibility.
+dependencies:
+  - E5.S1
+  - E5.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/01_planning/02_prd.md
+execution:
+  files_allowed:
+    - src/components/content/DepartmentContactPanel.astro
+    - src/pages/departments/[slug]/index.astro
+    - src/pages/departments/[slug]/staff.astro
+    - src/pages/departments/[slug]/publications.astro
+    - src/pages/departments/[slug]/news.astro
+    - src/lib/content-mappers/**
+    - src/styles/**
+  files_forbidden:
+    - src/content/config.ts
+    - src/pages/about/**
+    - src/pages/contact/**
+    - astro.config.mjs
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm tel and mailto links render correctly and accessibly.
+  - Confirm panel appears consistently across landing, staff, publications, and news routes.
+  - Confirm incomplete contact data is handled gracefully with build-time warning behavior.
+  - Confirm implementation follows DESIGN.md contact panel and card-outlined guidance.
+  - Confirm implementation follows architecture for static route composition.
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate review is completed because routing surface integration and DESIGN.md integration are changed.

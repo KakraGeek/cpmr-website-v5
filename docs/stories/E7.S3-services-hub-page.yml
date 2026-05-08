@@ -1,0 +1,54 @@
+id: E7.S3
+epic: E7
+title: Services hub page with Clinic and DAU prioritized
+status: TODO
+user_story: >
+  As a visitor, I want a services landing page where Clinic and DAU sit in the first row,
+  so that high-intent tasks are reachable instantly.
+acceptance_criteria:
+  - "Route /services exists."
+  - "First row renders Clinic and DAU using ServiceCard with priority variant."
+  - "Remaining services render as standard ServiceCard entries from collection data."
+  - "A service FAQ entry point is present on the hub."
+  - "Hub copy and service list are driven from src/content/services; no hardcoded final service list or body copy in the page template."
+  - "No pricing badges as hero visuals."
+tasks:
+  - "Implement src/pages/services/index.astro using getCollection or equivalent for services."
+  - "Sort or partition by priority so Clinic and DAU appear in the first row."
+  - "Render remaining services as standard cards with link-through to service detail routes."
+  - "Surface FAQ entry point consistent with UX blueprint services hub expectations."
+dependencies:
+  - E7.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/services/index.astro
+    - src/components/cards/**
+    - src/lib/content-mappers/**
+    - src/content/services/**
+  files_forbidden:
+    - src/content/config.ts
+    - src/pages/products/**
+    - src/pages/news/**
+    - src/pages/events/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm Clinic and DAU are first-row priority cards and remaining services are standard.
+  - Confirm editable hub and card text come from content collections, not hardcoded templates.
+  - Confirm Decap CMS compatibility for future services hub content.
+  - Confirm implementation follows docs/02_design/DESIGN.md (ServiceCard, tokens).
+  - Confirm implementation follows docs/03_architecture/04_architecture.md and CMS strategy.
+  - Confirm no forbidden files were changed.
+  - Confirm static Astro build passes.
+  - Confirm Architect gate or routing-impact review evidence is recorded (new /services hub route).

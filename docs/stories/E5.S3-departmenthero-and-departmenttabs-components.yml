@@ -1,0 +1,56 @@
+id: E5.S3
+epic: E5
+title: DepartmentHero and DepartmentTabs components
+status: TODO
+user_story: >
+  As a visitor entering a department, I want a clear hero with tabs to
+  Overview, Staff, Publications, and News, so that the mini-site model is consistent across departments.
+acceptance_criteria:
+  - "Implement DepartmentHero component with allowed variants: default and with-anchor-nav."
+  - "Implement DepartmentTabs component with allowed variants underline and pill; select one project-wide variant for consistency."
+  - "Tabs are real route links for /departments/[slug], /staff, /publications, /news."
+  - "Active tab state is derived from current URL."
+  - "Keyboard navigation across tab links works and visible focus states follow DESIGN.md."
+  - "Components are presentation-focused and consume content/data props only; no editable departmental text is hardcoded in component defaults."
+tasks:
+  - "Create or update src/components/content/DepartmentHero.astro."
+  - "Create or update src/components/navigation/DepartmentTabs.astro."
+  - "Wire active-state and slug-based tab link generation."
+  - "Apply DESIGN.md token/component contract rules and accessibility semantics."
+  - "Add minimal usage integration in existing department templates if required for validation."
+  - "Run build and accessibility-focused verification."
+dependencies:
+  - E1.S4
+  - E2.S6
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/components/content/DepartmentHero.astro
+    - src/components/navigation/DepartmentTabs.astro
+    - src/components/common/**
+  files_forbidden:
+    - src/content/**
+    - src/data/**
+    - src/pages/services/**
+    - src/pages/products/**
+    - src/pages/news/**
+    - public/documents/**
+  verification_commands:
+    - npm run build
+    - npm run lint
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm tabs are route links (not JS-only state tabs).
+  - Confirm keyboard navigation and focus visibility pass manual check.
+  - Confirm no editable department content was hardcoded into components.
+  - Confirm changed files are only within allowed paths.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows docs/02_design/DESIGN.md component contracts and tokens.
+  - Confirm implementation follows docs/03_architecture/04_architecture.md presentation/component boundaries.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm build and lint commands pass.

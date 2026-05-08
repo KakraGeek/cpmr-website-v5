@@ -1,0 +1,98 @@
+id: E5.S2
+epic: E5
+title: staff content collection schema
+status: TODO
+user_story: >
+  As a content author, I want a typed staff collection so that profiles and
+  leadership share one model.
+acceptance_criteria:
+  - "Define staff schema fields in src/content/config.ts: name, slug, role, roleTags[] (leadership|research|support|board|management), department (slug ref), qualifications[], interests[], bio, image, contact (visibility flag + value), publications[] (slug refs), seo, lastReviewed."
+  - "Contact visibility flag controls whether contact values render publicly."
+  - "npx astro check validates required fields and reference integrity."
+  - "Staff/leadership editable content stays in src/content; no editable staff content is hardcoded in templates/components."
+  - "Schema remains compatible with future Decap CMS collection mapping."
+tasks:
+  - "Update staff collection schema and field validation in src/content/config.ts."
+  - "Add or update src/content/staff/README.md with content rules, roleTags, and visibility semantics."
+  - "Create/adjust sample staff entries under src/content/staff to validate schema and role tag handling."
+  - "Verify publication and department slug-reference behavior."
+  - "Run verification commands and resolve issues."
+  - "Capture architect gate evidence for schema approval."
+dependencies:
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+  - docs/01_planning/02_prd.md
+execution:
+  files_allowed:
+    - src/content/config.ts
+    - src/content/staff/**
+  files_forbidden:
+    - src/pages/**
+    - src/components/**
+    - src/layouts/**
+    - src/data/**
+    - public/**
+  verification_commands:
+    - npx astro check
+    - npm run build
+    - npm run lint
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm staff schema exactly matches required fields and roleTags.
+  - Confirm contact visibility flag semantics are implemented and testable.
+  - Confirm slug references validate at check/build time.
+  - Confirm no editable staff/leadership content was hardcoded in Astro templates/components.
+  - Confirm changed files are only within allowed paths.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation aligns with docs/02_design/DESIGN.md constraints (no UI contract drift introduced by this schema story).
+  - Confirm implementation aligns with docs/03_architecture/04_architecture.md and static-first constraints.
+  - Confirm Decap CMS compatibility for staff collection field structure.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm architect gate approval is recorded (required: content schema change).
+  - Confirm build and lint commands pass.
+id: E5.S2
+epic: E5
+title: staff content collection schema
+status: TODO
+user_story: >
+  As a content author, I want a typed staff collection so that profiles and
+  leadership share one model.
+acceptance_criteria:
+  - Schema includes name, slug, role, roleTags, department, qualifications, interests, bio, image, contact, publications, seo, and lastReviewed.
+  - Contact visibility flag controls whether contact details render publicly.
+  - Missing required fields are surfaced by astro check validation.
+tasks:
+  - Define and export the staff collection schema in src/content/config.ts, including roleTags and visibility-aware contact structure.
+  - Add department and publications reference relationships to schema with validation constraints.
+  - Add or update author guidance and examples in src/content/staff/README.md.
+  - Validate seeded sample staff entries with astro check and static build.
+dependencies:
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/03_architecture/04_architecture.md
+  - docs/01_planning/02_prd.md
+execution:
+  files_allowed:
+    - src/content/config.ts
+    - src/content/staff/**
+  files_forbidden:
+    - src/pages/**
+    - src/components/**
+    - astro.config.mjs
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm staff schema fields and roleTags values match story requirements.
+  - Confirm contact visibility flag is modeled for safe public rendering decisions.
+  - Confirm implementation follows architecture guidance for staff modeling.
+  - Confirm DESIGN.md validation is not applicable (schema-only change).
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate approval is captured for content schema.

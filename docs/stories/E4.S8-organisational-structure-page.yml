@@ -1,0 +1,104 @@
+id: E4.S8
+epic: E4
+title: Organisational Structure page
+status: TODO
+user_story: >
+  As a stakeholder, I want a clear organisational structure page, so that I can
+  understand departmental reporting and governance lines.
+acceptance_criteria:
+  - Route /about/organisational-structure exists.
+  - Page provides an accessible structure representation (table or labeled diagram with text equivalent).
+  - Page is linked from the About overview navigation.
+  - Any institutional text content is sourced from src/content/pages and not hardcoded in templates/components.
+  - npm run build succeeds with static output compatibility preserved.
+tasks:
+  - Implement or update src/pages/about/organisational-structure.astro as a presentation-focused template.
+  - Create or update src/content/pages/organisational-structure.md for editable explanatory content.
+  - Add accessible structure presentation (semantic table or diagram plus equivalent text).
+  - Ensure About overview links to this page.
+  - Run build and accessibility checks.
+dependencies:
+  - E4.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/about/organisational-structure.astro
+    - src/content/pages/organisational-structure.md
+    - src/content/pages/**
+    - public/images/about/**
+  files_forbidden:
+    - src/content/staff/**
+    - src/content/departments/**
+    - src/content/news/**
+    - src/layouts/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm accessibility requirements are met (table headers or diagram text equivalent).
+  - Confirm final editable institutional text is in src/content/pages and not hardcoded in Astro templates/components.
+  - Confirm Astro templates remain presentation-focused.
+  - Confirm Decap CMS future compatibility for organisational page content.
+  - Confirm implementation follows DESIGN.md table/accessibility and institutional layout guidance.
+  - Confirm implementation follows architecture static routing and build rules.
+  - Confirm no forbidden files were changed.
+  - Confirm Architect-gate review is completed for route-level and content-structure change.
+  - Confirm static build passes.
+id: E4.S8
+epic: E4
+title: Organisational Structure page
+status: TODO
+user_story: >
+  As a stakeholder, I want a clear organisational structure page, so that I understand departmental reporting and governance lines.
+acceptance_criteria:
+  - Route /about/organisational-structure exists.
+  - Page renders an accessible organisational structure using a table or labeled diagram with text equivalent.
+  - Page is linked from About overview navigation.
+  - Content owner verifies the published structure.
+tasks:
+  - Create or update src/pages/about/organisational-structure.astro route.
+  - Add/update structure content source in pages collection and optional supporting asset if needed.
+  - Implement accessible structure rendering with semantic table headers or diagram text alternative.
+  - Ensure About overview page includes a visible link to this route.
+  - Run build and perform manual accessibility checks for keyboard and screen-reader comprehension.
+dependencies:
+  - E4.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/pages/about/organisational-structure.astro
+    - src/content/pages/organisational-structure.md
+    - src/pages/about/index.astro
+    - src/components/common/Table.*
+    - public/images/about/**
+  files_forbidden:
+    - src/content/staff/**
+    - src/pages/services/**
+    - src/pages/research/**
+    - src/lib/search/**
+    - src/content/config.ts
+    - astro.config.*
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm route /about/organisational-structure renders and is linked from About overview.
+  - Confirm diagram/table representation is accessible and includes text equivalent when diagram is used.
+  - Confirm implementation follows DESIGN.md Table/content presentation constraints.
+  - Confirm implementation follows architecture static route and asset rules.
+  - Confirm static build passes.
+  - Confirm no forbidden files were changed.
+  - Architect gate: confirm routing/content integration changes are reviewed by architecture owner.

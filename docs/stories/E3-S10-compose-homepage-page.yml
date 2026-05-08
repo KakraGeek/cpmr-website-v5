@@ -1,0 +1,69 @@
+id: E3-S10
+epic: E3
+title: Compose homepage / page in prescribed order
+status: TODO
+user_story: >
+  As a visitor landing on `/`, I want all ten homepage sections composed in
+  the prescribed order, so that the homepage delivers the institutional
+  narrative defined in PRD section 8 and UX section 7.
+acceptance_criteria:
+  - "The `src/pages/index.astro` page composes the homepage modules in this exact order — Hero, Quick Access, Announcement Band, Mandate Snapshot, Research Highlights, Service Pathways, News and Events Preview, Product Categories Preview, Partners Trust Strip, then the deep institutional Footer (already provided by the layout)."
+  - The page passes `npx astro check` with no type errors.
+  - A Lighthouse mobile run on a representative device shows LCP <= 2.5s (final hardening lives in E12-S6 but the baseline must be met here).
+  - The page introduces no homepage section beyond the ten enumerated in PRD section 8 and content architecture section 14.
+  - All section copy is composed from the content/data sources owned by E3-S01 through E3-S09; no editable institutional copy is added directly inside `src/pages/index.astro`.
+tasks:
+  - Create `src/pages/index.astro` that imports and renders, in order, `Hero`, `QuickAccessGrid`, `AnnouncementBand`, `MandateSnapshot`, `ResearchHighlights`, `ServicePathways`, `NewsEventsPreview`, `ProductCategoriesPreview`, and `TrustStrip` inside the existing site layout (which provides header and deep institutional footer).
+  - Pass each component the data/collection input it expects (data files for Hero/Mandate/Quick Access; collection mappers for Announcement, Research Highlights, Service Pathways, News and Events, Product Categories; shared data for Trust Strip).
+  - Ensure `index.astro` contains no hardcoded headlines, summaries, fee text, or institutional prose; it is a composition shell only.
+  - Run `npm run build`, then `npm run preview`, and perform a manual click-through of every CTA, card, lane link, and trust logo.
+  - Run a Lighthouse mobile pass and capture the LCP figure as evidence; do not introduce a new performance budget tool here (E12-S6 owns hardening).
+dependencies:
+  - E2-S01
+  - E2-S02
+  - E2-S07
+  - E3-S01
+  - E3-S02
+  - E3-S03
+  - E3-S04
+  - E3-S05
+  - E3-S06
+  - E3-S07
+  - E3-S08
+  - E3-S09
+context_files:
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+  - docs/04_stories/05_story_map.md
+execution:
+  files_allowed:
+    - src/pages/index.astro
+  files_forbidden:
+    - src/pages/**/*.astro
+    - src/components/**
+    - src/layouts/**
+    - src/content/**
+    - src/content/config.ts
+    - src/data/**
+    - src/lib/**
+    - public/**
+    - astro.config.mjs
+    - astro.config.ts
+    - package.json
+  verification_commands:
+    - npm run build
+    - npm run preview
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied (ten sections present in the prescribed order, no extra sections, type-check passes, LCP baseline <= 2.5s on mobile).
+  - Confirm only `src/pages/index.astro` was created or modified and no other file under `src/pages/**` was touched.
+  - Confirm no forbidden files were changed (components, data, content, layouts, lib, build configuration, dependencies are all untouched).
+  - Confirm implementation honors DESIGN.md by composing only the existing E3 components without overriding their tokens or contracts inline.
+  - Confirm implementation aligns with architecture section 5 and the content architecture homepage strategy (section 14, fixed ten-module order).
+  - Confirm Astro static output and shared-hosting compatibility are preserved (page builds to static `dist`; no SSR adapter introduced; no runtime API required for required body content).
+  - Confirm no editable institutional copy is hardcoded in `index.astro`; every section reads from its E3-S01 to E3-S09 data/collection source, preserving future Decap CMS compatibility.
+  - Confirm Architect-gate awareness for the canonical `/` route — any deviation from the homepage routing convention or any change to existing routing/collection/dependency/build/deployment behavior is escalated for Architect review before merge.
+  - Confirm `npm run build`, `npm run preview`, and `npx astro check` all pass and a manual click-through covers every CTA, card, lane link, and trust logo.

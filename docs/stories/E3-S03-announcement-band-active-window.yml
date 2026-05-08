@@ -1,0 +1,58 @@
+id: E3-S03
+epic: E3
+title: AnnouncementBand with active-window logic
+status: TODO
+user_story: >
+  As an institutional editor, I want a homepage announcement band that only
+  renders when an announcement is active, so that visitors see only currently
+  relevant notices.
+acceptance_criteria:
+  - The band selects the latest active announcement where today is between `startDate` and `endDate`, with priority sort applied.
+  - Three visual variants are supported (`info`, `warning`, `urgent`).
+  - When no active announcement exists, the band is fully omitted from the rendered DOM (no empty placeholder).
+  - No marquee, no scrolling text, no client-side polling, and no countdown timers are introduced.
+  - All announcement copy is read at build time from the existing `announcements` content collection through a content mapper, never hardcoded in the Astro template.
+tasks:
+  - Implement `src/lib/content-mappers/announcements.ts` to query the `announcements` collection, filter by active date window, and sort by `priority`.
+  - Implement `src/components/content/AnnouncementBand.astro` honoring the DESIGN.md `AnnouncementBand` contract and tokens (`color.bg.notice`, `color.text.primary`, `space.3`, `space.4`).
+  - Support `info`, `warning`, and `urgent` variants via a single typed `variant` prop driven by the announcement record.
+  - Ensure the component returns no markup when the mapper resolves no active announcement.
+  - Confirm the mapper runs at build time only (no client-side fetch, no SSR dependency) so that static output is preserved.
+dependencies:
+  - E1-S06
+  - E8-S02
+context_files:
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+  - docs/04_stories/05_story_map.md
+execution:
+  files_allowed:
+    - src/components/content/AnnouncementBand.astro
+    - src/lib/content-mappers/announcements.ts
+  files_forbidden:
+    - src/pages/**
+    - src/layouts/**
+    - src/content/**
+    - src/content/config.ts
+    - src/components/layout/**
+    - src/components/cards/**
+    - public/**
+    - astro.config.mjs
+    - astro.config.ts
+    - package.json
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied (active-window selection, priority sort, three variants, full omission when none active, no marquee/polling/countdown).
+  - Confirm no forbidden files were changed and the announcements collection schema (owned by E8-S02) was not modified.
+  - Confirm DESIGN.md `AnnouncementBand` contract and tokens (`color.bg.notice`, `color.text.primary`, `space.3`, `space.4`) are honored.
+  - Confirm implementation aligns with architecture section 11 and the content architecture news/events/announcements separation rule (section 16).
+  - Confirm Astro static output and shared-hosting compatibility are preserved (build-time mapping only; no SSR, no runtime DB, no runtime fetch).
+  - Confirm announcement copy is read from the `src/content/announcements` collection via the mapper and is not hardcoded in the Astro template.
+  - Confirm `AnnouncementBand.astro` remains presentation-focused and consumes typed props only, preserving future Decap CMS compatibility.
+  - Confirm manual verification with seeded announcement entries — an active record renders and an expired record causes full omission.
+  - Confirm `npm run build` and `npx astro check` both pass.

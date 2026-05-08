@@ -1,0 +1,56 @@
+id: E10.S1
+epic: E10
+title: Media content collection schema
+status: TODO
+user_story: >
+  As an editor, I want a typed media collection so gallery entries have consistent metadata.
+acceptance_criteria:
+  - Fields include title, slug, kind (photo | video), category (events | facilities | outreach | laboratory), caption, date, sourceUrl (for video) or imagePath (for photo), alt, departments[] (slug refs), seo.
+  - npx astro check validates the schema and sample entries.
+tasks:
+  - Define the media collection and schema in src/content/config.ts per Architecture §12 and the story map.
+  - Add or update sample media entries under src/content/media so validation passes and captions are present (no autoplay-with-sound metadata).
+  - Run npx astro check and npm run build; fix any schema or type errors.
+dependencies:
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/content/config.ts
+    - src/content/media/**
+  files_forbidden:
+    - docs/**
+    - _bmad/**
+    - src/pages/**
+    - src/components/**
+    - src/layouts/**
+    - public/**
+    - src/styles/**
+    - src/lib/**
+    - src/content/news/**
+    - src/content/announcements/**
+    - src/content/departments/**
+    - src/content/staff/**
+    - src/content/research/**
+    - src/content/products/**
+    - src/content/services/**
+    - src/content/downloads/**
+    - src/content/events/**
+    - src/content/pages/**
+    - src/data/**
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md where applicable (no UI in this story).
+  - Confirm implementation follows Architecture §12 and CMS strategy; editorial media lives under src/content/media for Decap-ready migration.
+  - Confirm static build passes (npm run build).
+  - Confirm Architect approval obtained for this schema change per story map (Architect gate).
+  - Confirm no gallery titles, captions, or media metadata are hardcoded in Astro templates or components (schema and sample entries only).
+  - Confirm frontmatter fields align with docs/03_architecture/05_content_architecture_and_cms_strategy.md for future Decap CMS.

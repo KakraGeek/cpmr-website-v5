@@ -1,0 +1,108 @@
+id: E4.S6
+epic: E4
+title: Leadership page
+status: TODO
+user_story: >
+  As a stakeholder, I want verified profiles of the Executive Director and Deputy
+  Executive Director, so that I can identify CPMR leadership at MVP.
+acceptance_criteria:
+  - Route /about/leadership exists.
+  - Page renders verified Executive Director and Deputy Executive Director profiles from src/content/staff entries using role tags.
+  - Profile fields include role, qualifications, bio, and contact visibility controls.
+  - Only approved profile/contact information is published.
+  - npm run build succeeds with static output compatibility preserved.
+tasks:
+  - Implement or update src/pages/about/leadership.astro to query and render leadership profiles from staff collection data.
+  - Create or update required leadership entries under src/content/staff with validated metadata and role tagging.
+  - Ensure template is presentation-focused and does not hardcode profile body data.
+  - Apply StaffCard/list presentation pattern from DESIGN guidance.
+  - Run build and schema validation checks.
+dependencies:
+  - E4.S1
+  - E5.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/about/leadership.astro
+    - src/content/staff/**
+    - src/content/config.ts
+  files_forbidden:
+    - src/content/pages/**
+    - src/content/departments/**
+    - src/content/news/**
+    - src/layouts/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm only verified ED and Deputy ED profiles are rendered.
+  - Confirm final editable staff content is in src/content/staff and not hardcoded in Astro templates/components.
+  - Confirm Astro templates remain presentation-focused and relationship-driven.
+  - Confirm Decap CMS future compatibility for staff collection fields and editability.
+  - Confirm implementation follows DESIGN.md StaffCard and institutional presentation patterns.
+  - Confirm implementation follows architecture collection/routing/static-output constraints.
+  - Confirm sensitive-content owner sign-off is recorded.
+  - Confirm no forbidden files were changed.
+  - Confirm Architect-gate review is completed for route-level change (/about/leadership).
+  - Confirm static build passes.
+id: E4.S6
+epic: E4
+title: Leadership page (Executive Director, Deputy Executive Director)
+status: TODO
+user_story: >
+  As a stakeholder, I want verified profiles of the Executive Director and Deputy Executive Director, so that I can identify CPMR leadership at MVP.
+acceptance_criteria:
+  - Route /about/leadership exists.
+  - Page renders verified Executive Director and Deputy Executive Director profiles from the staff collection using role tags.
+  - Rendered profile data includes role, qualifications, bio, and contact visibility controls.
+  - Content owner has signed off on profile accuracy.
+tasks:
+  - Create or update src/pages/about/leadership.astro for leadership route rendering.
+  - Add or update required staff entries in src/content/staff/ for Executive Director and Deputy Executive Director with role-tag metadata.
+  - Implement filtering logic to render only approved ED and Deputy ED records.
+  - Apply StaffCard list presentation aligned with design contract and accessibility requirements.
+  - Validate schema/build checks and document sensitive-content review evidence.
+dependencies:
+  - E4.S1
+  - E5.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/pages/about/leadership.astro
+    - src/content/staff/**
+    - src/components/cards/StaffCard.*
+    - src/lib/content-mappers/**
+  files_forbidden:
+    - src/pages/services/**
+    - src/pages/research/**
+    - src/content/services/**
+    - src/content/products/**
+    - src/lib/search/**
+    - astro.config.*
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm route /about/leadership renders only verified ED and Deputy ED profiles.
+  - Confirm profile fields include role, qualifications, bio, and approved contact visibility.
+  - Confirm sensitive-content human review is documented before publish.
+  - Confirm implementation follows DESIGN.md StaffCard and token constraints.
+  - Confirm implementation follows architecture staff/profile collection rules.
+  - Confirm static build passes.
+  - Confirm no forbidden files were changed.
+  - Architect gate: confirm route/content relationship changes are reviewed by architecture owner.

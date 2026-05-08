@@ -1,0 +1,58 @@
+id: E9.S1
+epic: E9
+title: Events content collection schema with lifecycle metadata
+status: TODO
+user_story: >
+  As an editor, I want a typed events collection with date/time, venue, status, organiser, and registration, so that events render consistently and lifecycle filtering works.
+acceptance_criteria:
+  - Fields include title, slug, startAt, endAt, venue, status (scheduled | postponed | cancelled | completed), organiser, registrationLink, body, departments[] (slug refs), seo, lastReviewed.
+  - Helpers compute isUpcoming(today) and isPast(today).
+  - npx astro check validates the schema and sample entries.
+tasks:
+  - Define the events collection and Zod (or equivalent) schema in src/content/config.ts per Architecture §11 and story map.
+  - Implement events mapper helpers in src/lib/content-mappers/events.ts including isUpcoming and isPast.
+  - Add or update sample event entries under src/content/events so validation passes.
+  - Run npx astro check and npm run build; fix any schema or type errors.
+dependencies:
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/content/config.ts
+    - src/lib/content-mappers/events.ts
+    - src/content/events/**
+  files_forbidden:
+    - docs/**
+    - _bmad/**
+    - src/pages/**
+    - src/components/**
+    - src/layouts/**
+    - public/**
+    - src/styles/**
+    - src/content/news/**
+    - src/content/announcements/**
+    - src/content/departments/**
+    - src/content/staff/**
+    - src/content/research/**
+    - src/content/products/**
+    - src/content/services/**
+    - src/content/downloads/**
+    - src/content/galleries/**
+    - src/data/**
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md where applicable (no UI in this story).
+  - Confirm implementation follows Architecture §11 and CMS strategy (events under src/content/events; Decap-ready model).
+  - Confirm static build passes (npm run build).
+  - Confirm Architect approval obtained for this schema change per story map (Architect gate).
+  - Confirm collection change is aligned with Architecture §11 (Architect gate).
+  - Confirm event editorial content lives only under src/content/events (or src/data if later migrated per CMS doc); no production event copy required in components yet.
+  - Confirm frontmatter fields align with docs/03_architecture/05_content_architecture_and_cms_strategy.md for future Decap CMS.

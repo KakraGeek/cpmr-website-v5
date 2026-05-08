@@ -1,0 +1,55 @@
+id: E6.S8
+epic: E6
+title: staff profile dynamic route
+status: TODO
+user_story: >
+  As a visitor, I want individual staff profile pages, so that I can read deeper
+  context on a researcher or leader.
+acceptance_criteria:
+  - Route /staff/[slug] is generated via getStaticPaths.
+  - Page renders name, role, department link, qualifications, bio, optional contact only when visibility=public, and related publications.
+  - Unknown slugs emit 404 behavior.
+  - Implementation preserves static Astro output and future Decap CMS compatibility.
+tasks:
+  - Implement or update src/pages/staff/[slug].astro using getStaticPaths with staff collection entries.
+  - Render required profile fields and relationship links to department/publications.
+  - Enforce contact visibility gate using visibility metadata.
+  - Ensure profile content and institutional text come from src/content or src/data, not template hardcoding.
+dependencies:
+  - E5.S2
+  - E6.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/staff/[slug].astro
+    - src/components/content/**
+    - src/lib/content-mappers/**
+    - src/content/staff/**
+    - src/content/publications/**
+    - src/content/departments/**
+  files_forbidden:
+    - src/pages/services/**
+    - src/pages/products/**
+    - src/pages/news/**
+    - src/pages/events/**
+    - astro.config.*
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm route generation uses getStaticPaths and unknown slugs resolve to 404 behavior.
+  - Confirm staff/profile content is sourced from src/content or src/data and no final editable content is hardcoded in templates/components.
+  - Confirm contact visibility is respected and no unauthorized PII is exposed.
+  - Confirm Decap CMS compatibility is preserved for staff and related publication content.
+  - Confirm implementation follows DESIGN.md profile and publication display patterns.
+  - Confirm implementation follows architecture staff route and relationship rules.
+  - Confirm forbidden files were not modified.
+  - Confirm static Astro build passes.
+  - Confirm Architect gate review completed for dynamic routing and relationship integration.

@@ -1,0 +1,61 @@
+id: E0.S4
+epic: E0
+title: Establish folder scaffold per Architecture section 4
+status: TODO
+user_story: >
+  As a developer, I want the canonical folder scaffold pre-created with placeholder README files,
+  so that future stories place files in predictable architecture-aligned locations.
+acceptance_criteria:
+  - Required folders exist for components, layouts, pages, content collections, data, lib, and styles per architecture map.
+  - Each top-level scaffolded subfolder contains a README.md documenting purpose and naming conventions.
+  - Placeholder scaffold does not break npm run build.
+tasks:
+  - Create canonical src folder tree for components, layouts, pages, content, data, lib, and styles.
+  - Add README.md files in scaffolded subfolders with concise usage and naming guidance.
+  - Add .gitkeep files only where empty directory preservation is needed.
+  - Verify folder scaffold matches architecture section 4 contract.
+dependencies:
+  - E0.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+  - docs/02_design/DESIGN.md
+execution:
+  files_allowed:
+    - src/components/common/README.md
+    - src/components/navigation/README.md
+    - src/components/cards/README.md
+    - src/components/content/README.md
+    - src/layouts/README.md
+    - src/pages/README.md
+    - src/content/**/README.md
+    - src/content/**/.gitkeep
+    - src/data/navigation/README.md
+    - src/data/footer/README.md
+    - src/lib/content-mappers/README.md
+    - src/lib/search/README.md
+    - src/lib/seo/README.md
+    - src/lib/validation/README.md
+    - src/styles/README.md
+  files_forbidden:
+    - src/content/**/*.md
+    - src/content/**/*.mdx
+    - src/content/config.ts
+    - src/data/**/*.ts
+    - src/data/**/*.json
+    - src/components/**/*.astro
+    - .github/workflows/**
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm architecture section 4 folder contract is followed exactly.
+  - Confirm DESIGN.md validation: no token/component behavior changes are introduced in scaffold-only work.
+  - Confirm implementation preserves Astro static output compatibility.
+  - Confirm CMS-content rule compliance: scaffold prepares src/content and src/data ownership boundaries without hardcoded editable content in templates.
+  - Confirm future Decap CMS compatibility by preserving repository-structured content/data locations.
+  - Confirm npm run build passes.
+  - Architect gate: required and approved because this story defines canonical architecture surface and content/data boundaries.

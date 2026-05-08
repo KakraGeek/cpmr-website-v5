@@ -1,0 +1,107 @@
+id: E5.S9
+epic: E5
+title: departments index page
+status: TODO
+user_story: >
+  As a visitor, I want a departments index listing every department with a
+  short description, so that I can pick a unit to explore.
+acceptance_criteria:
+  - "Implement src/pages/departments/index.astro listing all department entries from collection data, grouped by kind."
+  - "Each department card links to its department landing route."
+  - "Use Card default presentation with design-contract-compliant spacing/typography/tokens."
+  - "Launch gate enforces non-empty index (no shipped empty state)."
+  - "Editable department summaries are sourced from src/content or src/data; no hardcoded final department list/content in page template."
+  - "Page remains compatible with future Decap CMS-managed department content."
+tasks:
+  - "Create or update src/pages/departments/index.astro using collection-driven query."
+  - "Implement grouping by kind (research/non-research)."
+  - "Render card list with links and short descriptions."
+  - "Add launch guard/check for minimum seeded department count."
+  - "Run build and content-owner verification."
+dependencies:
+  - E5.S1
+  - E5.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/departments/index.astro
+    - src/components/cards/**
+    - src/lib/content-mappers/**
+    - src/content/departments/**
+  files_forbidden:
+    - src/pages/services/**
+    - src/pages/products/**
+    - src/pages/news/**
+    - src/pages/events/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+    - npm run lint
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm departments index is fully collection-driven and grouped by kind.
+  - Confirm all cards link to valid department routes.
+  - Confirm non-empty launch gate is enforced.
+  - Confirm no editable department list/content is hardcoded in templates/components.
+  - Confirm changed files are only within allowed paths.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows docs/02_design/DESIGN.md Card/token rules.
+  - Confirm implementation follows docs/03_architecture/04_architecture.md routing/content architecture.
+  - Confirm Decap CMS compatibility for future department content editing.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm architect routing-impact review evidence is recorded.
+  - Confirm build and lint commands pass.
+id: E5.S9
+epic: E5
+title: Departments index page
+status: TODO
+user_story: >
+  As a visitor, I want a departments index listing every department with a short
+  description, so that I can pick a unit to explore.
+acceptance_criteria:
+  - src/pages/departments/index.astro lists all department entries grouped by kind.
+  - Each department card uses default Card style and links through to department routes.
+  - Launch readiness gate enforces that empty-state is not shipped without minimum seeded departments.
+tasks:
+  - Implement departments index route using the departments collection as single source of truth.
+  - Group listed departments by kind and render short description content.
+  - Render default card pattern with link-through to department landing routes.
+  - Add launch-readiness validation to prevent shipping an empty departments index.
+dependencies:
+  - E5.S1
+  - E5.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/pages/departments/index.astro
+    - src/components/cards/**
+    - src/lib/content-mappers/**
+    - src/styles/**
+  files_forbidden:
+    - src/content/config.ts
+    - src/pages/departments/[slug]/**
+    - src/pages/about/**
+    - astro.config.mjs
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm departments list is collection-driven and grouped by kind.
+  - Confirm default Card usage and link-through behavior follow DESIGN.md.
+  - Confirm implementation follows architecture and avoids hardcoded department lists.
+  - Confirm launch gate prevents shipping empty departments index at release readiness.
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate review is completed because routing and DESIGN.md integration are changed.

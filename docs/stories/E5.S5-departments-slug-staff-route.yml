@@ -1,0 +1,118 @@
+id: E5.S5
+epic: E5
+title: departments slug staff route
+status: TODO
+user_story: >
+  As a researcher, I want each department's staff list generated dynamically,
+  so that I can browse who works in that unit.
+acceptance_criteria:
+  - "Implement src/pages/departments/[slug]/staff.astro using getStaticPaths."
+  - "Resolve staff entries by department slug references from content collections."
+  - "Support optional roleTags filter chips (leadership/research/support)."
+  - "Show empty state message 'Staff details are being updated' with department contact link when no staff exists."
+  - "Editable staff and department content remains in src/content or src/data; no hardcoded final staff content in Astro templates/components."
+  - "Route and content model remain compatible with future Decap CMS editing."
+tasks:
+  - "Create or update src/pages/departments/[slug]/staff.astro with static path generation."
+  - "Create or update src/lib/content-mappers/department-staff.ts for relation resolution."
+  - "Update src/components/cards/StaffCard.astro only as needed for listing behavior and accessibility."
+  - "Integrate DepartmentTabs and DepartmentContactPanel on route."
+  - "Implement optional roleTags filter chips in static-friendly client behavior."
+  - "Run schema/build verification and manual empty-state check."
+dependencies:
+  - E5.S4
+  - E5.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/departments/[slug]/staff.astro
+    - src/components/cards/StaffCard.astro
+    - src/components/content/DepartmentContactPanel.astro
+    - src/components/navigation/DepartmentTabs.astro
+    - src/lib/content-mappers/department-staff.ts
+    - src/content/staff/**
+    - src/content/departments/**
+  files_forbidden:
+    - src/pages/services/**
+    - src/pages/products/**
+    - src/pages/news/**
+    - src/pages/events/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+    - npm run lint
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm staff route is generated via getStaticPaths for all department slugs.
+  - Confirm department-staff relationship mapping is collection-driven and accurate.
+  - Confirm required empty state and contact path behavior.
+  - Confirm no editable staff/department content is hardcoded in templates/components.
+  - Confirm changed files are only within allowed paths.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows docs/02_design/DESIGN.md (StaffCard/accessibility/token rules).
+  - Confirm implementation follows docs/03_architecture/04_architecture.md and static-first routing/content rules.
+  - Confirm Decap CMS compatibility for staff and department content editing.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm architect routing-impact review evidence is recorded.
+  - Confirm build and lint commands pass.
+id: E5.S5
+epic: E5
+title: departments slug staff route
+status: TODO
+user_story: >
+  As a researcher, I want each department staff list generated dynamically, so
+  that I can browse who works in that unit.
+acceptance_criteria:
+  - src/pages/departments/[slug]/staff.astro uses getStaticPaths.
+  - Staff entries are resolved by department slug reference.
+  - Optional roleTags filter chip supports leadership, research, and support.
+  - Empty state renders the required UX message and department contact link.
+tasks:
+  - Implement department staff route using getStaticPaths and department context.
+  - Map and render staff records by department relationship.
+  - Add optional roleTags filter chip UI and filtering logic.
+  - Implement empty state copy and contact-link behavior per UX requirement.
+dependencies:
+  - E5.S4
+  - E5.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/01_planning/02_prd.md
+execution:
+  files_allowed:
+    - src/pages/departments/[slug]/staff.astro
+    - src/components/cards/StaffCard.astro
+    - src/lib/content-mappers/department-staff.ts
+    - src/components/navigation/DepartmentTabs.astro
+    - src/components/content/DepartmentContactPanel.astro
+    - src/styles/**
+  files_forbidden:
+    - src/pages/departments/index.astro
+    - src/pages/departments/[slug]/publications.astro
+    - src/pages/departments/[slug]/news.astro
+    - src/content/config.ts
+    - astro.config.mjs
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm staff are resolved from department slug references.
+  - Confirm empty state text and contact-link behavior match UX requirement.
+  - Confirm implementation follows StaffCard and related DESIGN.md guidance.
+  - Confirm implementation follows architecture for static department sub-routes.
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.
+  - Confirm Architect gate review is completed because routing and DESIGN.md integration are changed.

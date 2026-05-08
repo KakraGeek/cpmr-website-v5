@@ -1,0 +1,41 @@
+id: E8.S6
+epic: E8
+title: "`NewsCard` component (`homepage` + `listing`)"
+status: TODO
+user_story: >
+  As a developer, I want a single `NewsCard` component with two variants, so that homepage previews and listing pages share styling.
+acceptance_criteria:
+  - "Variants `homepage` and `listing` are supported."
+  - Always renders date, category, title, and sanitized excerpt; metadata is never hidden.
+  - Featured image includes alt text; typography uses design tokens.
+tasks:
+  - "Implement `src/components/cards/NewsCard.astro` with a `variant` prop (`homepage` | `listing`)."
+  - "Accept props mapped from `news` collection entries (title, date, category, excerpt, image + alt); do not embed hardcoded article text."
+  - "Apply `DESIGN.md` token usage (`font.size.sm`, `font.size.lg`, `space.3`, `elevation.1`) per story map."
+dependencies:
+  - E1.S6
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/components/cards/NewsCard.astro
+  files_forbidden:
+    - src/pages/**
+    - src/content/config.ts
+    - src/content/news/**
+    - public/**
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - "Confirm implementation follows DESIGN.md `NewsCard` contract and listed tokens."
+  - Confirm implementation follows Architecture §17.
+  - "Confirm static `astro build` output remains compatible."
+  - "Confirm the component is prop-driven only; no hardcoded news titles, excerpts, or bodies—callers pass data from `src/content/news/` entries."

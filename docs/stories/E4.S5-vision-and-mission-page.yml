@@ -1,0 +1,98 @@
+id: E4.S5
+epic: E4
+title: Vision and Mission page
+status: TODO
+user_story: >
+  As a visitor, I want to read CPMR vision and mission statements, so that I
+  understand the institution's strategic direction.
+acceptance_criteria:
+  - Route /about/vision-mission exists.
+  - Content is concise, factual, and sourced from src/content/pages/vision-mission.md.
+  - Final editable institutional text is not hardcoded in templates/components.
+  - npm run build succeeds with static output compatibility preserved.
+tasks:
+  - Implement or update src/pages/about/vision-mission.astro as a presentation-only template.
+  - Create or update src/content/pages/vision-mission.md with approved vision/mission copy and metadata.
+  - Ensure template renders content from collection entry and applies design-system layout primitives.
+  - Verify route build output.
+dependencies:
+  - E4.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/about/vision-mission.astro
+    - src/content/pages/vision-mission.md
+    - src/content/pages/**
+  files_forbidden:
+    - src/content/staff/**
+    - src/content/departments/**
+    - src/content/news/**
+    - src/layouts/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm copy remains factual and non-promotional per story guardrails.
+  - Confirm final editable institutional text is in src/content/pages and not hardcoded in Astro templates/components.
+  - Confirm Astro templates remain presentation-focused with content collection sourcing.
+  - Confirm Decap CMS future compatibility for institutional text editing.
+  - Confirm implementation follows DESIGN.md layout and component constraints.
+  - Confirm implementation follows architecture route/static-output requirements.
+  - Confirm no forbidden files were changed.
+  - Confirm Architect-gate review is completed for route-level change (/about/vision-mission).
+  - Confirm static build passes.
+id: E4.S5
+epic: E4
+title: Vision and Mission page
+status: TODO
+user_story: >
+  As a visitor, I want to read CPMR vision and mission statements, so that I understand strategic direction.
+acceptance_criteria:
+  - Route /about/vision-mission exists.
+  - Content is sourced from the pages collection.
+  - Copy is concise, factual, and approved by content owner.
+tasks:
+  - Create or update src/pages/about/vision-mission.astro for the vision/mission route.
+  - Add or update src/content/pages/vision-mission.md with validated content and required metadata.
+  - Render content with clear hierarchy for vision and mission sections.
+  - Ensure no marketing hyperbole is introduced beyond approved institutional copy.
+  - Run build and obtain content-owner sign-off.
+dependencies:
+  - E4.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/pages/about/vision-mission.astro
+    - src/content/pages/vision-mission.md
+    - src/components/common/SectionHeader.*
+    - src/components/common/Breadcrumbs.*
+  files_forbidden:
+    - src/content/staff/**
+    - src/pages/services/**
+    - src/pages/research/**
+    - src/lib/search/**
+    - src/content/config.ts
+    - astro.config.*
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm route /about/vision-mission renders and uses collection-authored content.
+  - Confirm content is concise and factual per institutional tone.
+  - Confirm implementation follows DESIGN.md component and token contract.
+  - Confirm implementation follows architecture static route/content requirements.
+  - Confirm static build passes.
+  - Confirm no forbidden files were changed.
+  - Architect gate: confirm route/content integration change is reviewed for architecture compliance.

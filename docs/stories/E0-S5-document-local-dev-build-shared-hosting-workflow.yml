@@ -1,0 +1,44 @@
+id: E0.S5
+epic: E0
+title: Document local dev, build, and shared-hosting deploy workflow (initial)
+status: TODO
+user_story: >
+  As a non-specialist operator, I want a clear README describing prerequisites, local dev, build,
+  and deployment baseline steps, so that I can run the project without tribal knowledge.
+acceptance_criteria:
+  - Top-level README documents prerequisites, install, dev, build, preview, lint, and typecheck commands.
+  - README includes a deployment outline placeholder that points to deployment epic work.
+  - README includes validation evidence ownership that states human reviewers own QA sign-off.
+tasks:
+  - Update README with step-by-step local setup and verification workflow.
+  - Add explicit build and preview instructions for static dist validation.
+  - Add deployment-outline placeholder section linked to future deployment stories.
+  - Add validation ownership section clarifying human QA responsibility.
+dependencies:
+  - E0.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/03_architecture/04_architecture.md
+  - docs/02_design/03_ux_blueprint.md
+execution:
+  files_allowed:
+    - README.md
+    - docs/00_source/dev_workflow.md
+  files_forbidden:
+    - src/content/**
+    - src/data/**
+    - src/components/**
+    - src/pages/**
+    - .github/workflows/**
+  verification_commands:
+    - npm run build
+    - npm run preview
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm documentation aligns with architecture deployment and validation guidance.
+  - Confirm DESIGN.md validation: documentation changes do not conflict with token/component governance.
+  - Confirm implementation preserves Astro static output compatibility.
+  - Confirm future Decap CMS compatibility remains intact by documenting repository-first content workflows and avoiding hardcoded editable content patterns.
+  - Confirm npm run build passes when following documented steps from a clean checkout.

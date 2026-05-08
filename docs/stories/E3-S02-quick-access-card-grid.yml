@@ -1,0 +1,55 @@
+id: E3-S02
+epic: E3
+title: Quick Access card grid for Clinic, DAU, Departments, Publications, Products, Contact
+status: TODO
+user_story: >
+  As a high-intent visitor, I want a grid of six quick-access cards on the
+  homepage, so that I can reach Clinic, DAU, Departments, Publications,
+  Products, or Contact in one click.
+acceptance_criteria:
+  - Exactly six cards render with icon, label, and a brief context line for Clinic, DAU, Departments, Publications, Products, and Contact.
+  - The `QuickAccessCard` exposes both `icon-top` and `icon-left` variants and the homepage selects one variant consistently.
+  - Each card is a real anchor link (no JS-only handlers) and is fully keyboard-focusable with a visible focus state.
+  - Responsive layout is honored — 1 column on mobile, 2-3 columns on tablet, 3 columns on desktop.
+  - All six card entries (label, context, icon, href) are sourced from `src/data/quick-access.ts`, not hardcoded in any Astro template.
+tasks:
+  - Implement `src/components/cards/QuickAccessCard.astro` honoring the DESIGN.md `QuickAccessCard` contract (`radius.lg`, `elevation.1`, `space.4`, `color.border.default`) and exposing `icon-top` and `icon-left` variants.
+  - Implement `src/components/content/QuickAccessGrid.astro` to consume the data list and render the responsive grid.
+  - Create `src/data/quick-access.ts` with the six structured entries (Clinic, DAU, Departments, Publications, Products, Contact) including icon key, label, context line, and href.
+  - Ensure each card is rendered as a real `<a>` link element with accessible name and visible keyboard focus.
+  - Verify breakpoint behavior matches 1 / 2-3 / 3 column layout via tokenized breakpoints from DESIGN.md.
+dependencies:
+  - E1-S06
+context_files:
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+  - docs/04_stories/05_story_map.md
+execution:
+  files_allowed:
+    - src/components/cards/QuickAccessCard.astro
+    - src/components/content/QuickAccessGrid.astro
+    - src/data/quick-access.ts
+  files_forbidden:
+    - src/pages/**
+    - src/layouts/**
+    - src/content/**
+    - src/components/layout/**
+    - public/**
+    - astro.config.mjs
+    - astro.config.ts
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied (six cards, both variants available, real links, keyboard-focusable, responsive 1/2-3/3 columns).
+  - Confirm no forbidden files were changed.
+  - Confirm DESIGN.md `QuickAccessCard` contract and tokens (`radius.lg`, `elevation.1`, `space.4`, `color.border.default`) are honored.
+  - Confirm implementation aligns with architecture section 17 and the content architecture homepage strategy (section 14).
+  - Confirm Astro static output and shared-hosting compatibility are preserved (no SSR-only paths, no runtime fetches).
+  - Confirm all six card entries live in `src/data/quick-access.ts` (allowed source per content architecture sections 7, 13, and 14) and are not hardcoded in any Astro template.
+  - Confirm `QuickAccessCard.astro` and `QuickAccessGrid.astro` remain presentation-focused and consume props only, preserving future Decap CMS compatibility.
+  - Confirm a manual keyboard tab pass reaches each of the six cards with a visible focus state.
+  - Confirm the static build (`npm run build`) passes.

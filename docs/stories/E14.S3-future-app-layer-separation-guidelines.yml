@@ -1,0 +1,48 @@
+id: E14.S3
+epic: E14
+title: Future app layer separation guidelines
+status: TODO
+user_story: >
+  As an architect planning Phase 3, I want a written boundary document defining how a future Next.js/Supabase app may integrate without coupling MVP, so that the static guarantee is permanent.
+acceptance_criteria:
+  - docs/00_source/future_app_layer_separation.md covers integration via links/APIs only, no shared runtime requirements for MVP, deployment lifecycle separation, data ownership boundaries.
+tasks:
+  - Author docs/00_source/future_app_layer_separation.md with the required boundary topics and explicit non-commitment to Phase-3 technology choices in MVP.
+  - Align language with PRD §28, §32 and architecture §23 as referenced in the story map.
+dependencies: []
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - docs/00_source/future_app_layer_separation.md
+  files_forbidden:
+    - src/**
+    - public/**
+    - scripts/**
+    - .github/**
+    - astro.config.*
+    - package.json
+    - docs/01_planning/**
+    - docs/02_design/**
+    - docs/03_architecture/**
+    - docs/04_stories/**
+    - docs/stories/**
+    - docs/00_source/cms_setup.md
+    - docs/00_source/cms_field_map.md
+    - docs/00_source/dynamic_feature_contract.md
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (documentation only; no design-system changes).
+  - Confirm implementation follows architecture (§23 and related static-site constraints in §22).
+  - Architect gate — boundary document reviewed and approved per story map definition of done.
+  - Confirm static Astro output compatibility is preserved (no code or build config changes).
+  - CMS-content validation — N/A for this documentation story; confirm the document does not require hardcoding institutional content in Astro templates and preserves Git-backed content locations (src/content, src/data) for the public site.
+  - Confirm forbidden path scope was respected.

@@ -1,0 +1,55 @@
+id: E6.S7
+epic: E6
+title: publications filter UI
+status: TODO
+user_story: >
+  As an academic, I want to filter publications by department and topic, so that I
+  can narrow the library efficiently.
+acceptance_criteria:
+  - Filter UI uses a precomputed static index at build time (no runtime DB).
+  - Filters update visible list via URL query params without full-page reload when JavaScript is enabled.
+  - Filtering still works with JavaScript disabled via server-rendered query-string fallback.
+  - Department/topic options are derived from publication metadata and relationships.
+  - Implementation preserves static Astro output and future Decap CMS compatibility.
+tasks:
+  - Update src/lib/content-mappers/publications-index.ts to produce build-time filter index data.
+  - Update src/pages/research/publications/index.astro to read query params and apply server-rendered filtering fallback.
+  - Implement or update src/components/content/PublicationFilter.client.ts for progressive enhancement behavior.
+  - Ensure filter labels/config remain editable via src/content or src/data and not hardcoded in component logic.
+dependencies:
+  - E6.S6
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/research/publications/index.astro
+    - src/lib/content-mappers/publications-index.ts
+    - src/components/content/PublicationFilter.client.ts
+    - src/content/publications/**
+    - src/content/departments/**
+    - src/data/research/**
+  files_forbidden:
+    - src/pages/services/**
+    - src/pages/products/**
+    - src/pages/news/**
+    - src/pages/events/**
+    - astro.config.*
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm filter index is build-time precomputed and no runtime DB/API dependency exists.
+  - Confirm URL query-param filtering works with JavaScript enabled and disabled.
+  - Confirm filter-related editable content is in src/content or src/data and no final editable content is hardcoded in templates/components.
+  - Confirm Decap CMS compatibility is preserved for publication and department-driven filter values.
+  - Confirm implementation follows DESIGN.md filter-chip interaction and token patterns.
+  - Confirm implementation follows architecture static rendering and progressive enhancement rules.
+  - Confirm forbidden files were not modified.
+  - Confirm static Astro build passes.
+  - Confirm Architect gate review completed for route/query behavior and content index integration.

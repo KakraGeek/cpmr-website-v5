@@ -1,0 +1,44 @@
+id: E8.S3
+epic: E8
+title: "News index page (`/news`)"
+status: TODO
+user_story: >
+  As a visitor, I want a news index page listing all news with category and date filters, so that I can browse editorial updates.
+acceptance_criteria:
+  - "Route `/news`."
+  - "Lists all news with `NewsCard` `listing` variant; newest-first."
+  - Category filter chip is static and query-string-driven.
+tasks:
+  - "Implement `src/pages/news/index.astro` using `getCollection('news')` (or project-standard equivalent)."
+  - "Sort newest-first and render each item with the `NewsCard` `listing` variant."
+  - "Implement static category filtering via query string without introducing non-static behavior that breaks `astro build`."
+dependencies:
+  - E8.S1
+  - E8.S6
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/news/index.astro
+  files_forbidden:
+    - src/content/config.ts
+    - src/pages/news/[slug].astro
+    - src/pages/announcements/**
+    - src/lib/content-mappers/**
+    - src/components/cards/NewsCard.astro
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - "Confirm implementation follows DESIGN.md (`NewsCard` contract)."
+  - Confirm implementation follows Architecture §11.
+  - "Confirm Architect review for new `/news` routing and collection usage (routing + collections change)."
+  - "Confirm static `astro build` output remains compatible."
+  - "Confirm list data is bound from `src/content/news/` entries only; no hardcoded article titles, bodies, or excerpts in the page template."

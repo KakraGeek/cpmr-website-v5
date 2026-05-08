@@ -1,0 +1,44 @@
+id: E8.S1
+epic: E8
+title: "`news` content collection schema with sanitized excerpts"
+status: TODO
+user_story: >
+  As an editor, I want a typed `news` collection with sanitized excerpt generation, so that homepage and listing previews are clean.
+acceptance_criteria:
+  - "Fields: title, slug, date, category, author, featuredImage (alt required), body, excerpt (auto-generated and sanitized), departments[] (slug refs), seo, lastReviewed."
+  - Sanitization pipeline strips HTML and metadata leakage from excerpts.
+  - "`npx astro check` validates."
+tasks:
+  - "Extend `src/content/config.ts` with the `news` collection schema and Zod (or project-standard) validation per Architecture §11 and §20."
+  - "Implement excerpt generation and sanitization in `src/lib/content-mappers/news-excerpt.ts` (no raw HTML in excerpts)."
+  - "Add minimal seeded entries under `src/content/news/` so `astro check` and `npm run build` validate the collection."
+dependencies:
+  - E0.S4
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/content/config.ts
+    - src/lib/content-mappers/news-excerpt.ts
+    - src/content/news/**
+  files_forbidden:
+    - src/pages/**
+    - src/components/**
+    - public/**
+    - src/content/announcements/**
+  verification_commands:
+    - npm run build
+    - npx astro check
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm implementation follows DESIGN.md (including no hardcoded editorial news copy outside content collections).
+  - Confirm implementation follows Architecture §11 and §20.
+  - Confirm Architect approval for schema and sanitizer (schema + sanitizer gate per story map).
+  - "Confirm static `astro build` output remains compatible (collections are static; no runtime-only content APIs)."
+  - "Confirm editable news entries and fields live under `src/content/news/` and match future Decap CMS shape per content architecture doc; templates remain presentation-only."

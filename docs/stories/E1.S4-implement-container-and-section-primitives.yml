@@ -1,0 +1,47 @@
+id: E1.S4
+epic: E1
+title: Implement Container and Section layout primitives
+status: TODO
+user_story: >
+  As a developer, I want reusable Container and Section components, so page layouts
+  consistently apply tokenized widths and vertical rhythm without duplication.
+acceptance_criteria:
+  - Container supports content, wide, and full width variants mapped to layout tokens.
+  - Section supports rhythm variants mapped to spacing tokens.
+  - Component props are type-safe with constrained variant unions.
+  - Component usage notes are documented in component README.
+  - Implementation preserves Astro static output compatibility and future Decap CMS compatibility.
+tasks:
+  - Create src/components/common/Container.astro with size variant mapping.
+  - Create src/components/common/Section.astro with rhythm variant mapping.
+  - Add or update docs in src/components/common/README.md for component contracts.
+  - Add or update type definitions for prop unions if required by project conventions.
+dependencies:
+  - E1.S2
+  - E1.S3
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/components/common/Container.astro
+    - src/components/common/Section.astro
+    - src/components/common/README.md
+    - src/components/common/*.types.ts
+  files_forbidden:
+    - src/pages/**
+    - src/content/**
+    - src/data/**
+    - public/documents/**
+    - public/images/**
+  verification_commands:
+    - npm run build
+    - npm run typecheck
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm Container and Section map only to DESIGN.md layout and spacing tokens.
+  - Confirm implementation follows architecture component and static-first constraints.
+  - Confirm future Decap CMS compatibility is preserved (presentation-only components).
+  - Confirm no forbidden files were changed.
+  - Confirm static build passes.

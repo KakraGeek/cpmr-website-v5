@@ -1,0 +1,53 @@
+id: E7.S10
+epic: E7
+title: Product category pages
+status: TODO
+user_story: >
+  As a visitor, I want each product category page to show the products in that category with
+  description and safety context, so that I learn about the catalogue.
+acceptance_criteria:
+  - "Routes /products/[category] for all six categories generated via getStaticPaths."
+  - "Each page lists products in that category using ProductCard feature variant."
+  - "Enquiry CTA leads to /contact or enquiryRoute from content per product or page frontmatter."
+  - "No cart UI; no per-product price card."
+  - "Product listings and category intros come from src/content/products, not hardcoded catalogue text in templates."
+tasks:
+  - "Implement src/pages/products/[category].astro with getStaticPaths for all six categories."
+  - "Filter products collection by category and render ProductCard feature variant."
+  - "Wire enquiry CTA to /contact or content-defined enquiryRoute."
+dependencies:
+  - E7.S2
+  - E7.S9
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/products/[category].astro
+    - src/components/cards/**
+    - src/components/common/Container.astro
+    - src/components/common/Section.astro
+    - src/lib/content-mappers/**
+    - src/content/products/**
+  files_forbidden:
+    - src/content/config.ts
+    - src/pages/services/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm all six category pages render with seeded products and correct enquiry behavior.
+  - Confirm product and category presentation content is collection-driven, not hardcoded final copy in templates.
+  - Confirm Decap CMS compatibility for products listing by category.
+  - Confirm implementation follows docs/02_design/DESIGN.md (ProductCard, Container, Section).
+  - Confirm implementation follows docs/03_architecture/04_architecture.md §10.
+  - Confirm no forbidden files were changed.
+  - Confirm static Astro build passes.
+  - Confirm Architect gate or routing-impact review evidence is recorded (dynamic product category routes).

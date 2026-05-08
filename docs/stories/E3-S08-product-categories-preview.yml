@@ -1,0 +1,56 @@
+id: E3-S08
+epic: E3
+title: Product categories preview
+status: TODO
+user_story: >
+  As a visitor curious about CPMR's plant medicine outputs, I want to see
+  product categories on the homepage with safety framing, so that I
+  understand the catalogue without an e-commerce expectation.
+acceptance_criteria:
+  - Six category tiles render — Capsules, Decoctions, Ointments, Powders, Roots, and Teas.
+  - Each tile uses `ProductCard` `category` variant.
+  - No "Add to cart" controls, no quantity selectors, no price-out-of-context UI, and no checkout affordances are introduced.
+  - Each tile links to its corresponding category page produced by E7-S02.
+  - Tile copy (label, supporting line) is read from the existing `products` collection (or a category index derived from it) and is not hardcoded in the Astro template.
+tasks:
+  - Implement `src/components/cards/ProductCard.astro` honoring the DESIGN.md `ProductCard` contract and tokens (`radius.md`, `space.4`, `color.border.default`, `font.size.md`) with the `category` variant.
+  - Implement `src/components/content/ProductCategoriesPreview.astro` to derive the six fixed category tiles (Capsules, Decoctions, Ointments, Powders, Roots, Teas) from the `products` collection and render them.
+  - Wire each tile to its canonical category route from E7-S02 (`/products/<category-slug>`).
+  - Apply non-ecommerce framing — no cart, no price prominence, no quantity controls.
+  - Verify build-time-only data access; no runtime fetch or SSR dependency is introduced.
+dependencies:
+  - E1-S06
+  - E7-S02
+context_files:
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+  - docs/04_stories/05_story_map.md
+execution:
+  files_allowed:
+    - src/components/cards/ProductCard.astro
+    - src/components/content/ProductCategoriesPreview.astro
+  files_forbidden:
+    - src/content/**
+    - src/content/config.ts
+    - src/pages/**
+    - src/layouts/**
+    - src/components/layout/**
+    - src/data/**
+    - public/**
+    - astro.config.mjs
+    - astro.config.ts
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied (six fixed categories, `category` variant, no cart/price/quantity UI, links to E7-S02 routes).
+  - Confirm no forbidden files were changed and the `products` collection schema (owned by E7-S02) was not modified.
+  - Confirm DESIGN.md `ProductCard` contract and tokens (`radius.md`, `space.4`, `color.border.default`, `font.size.md`) are honored.
+  - Confirm implementation aligns with architecture section 10 and the content architecture homepage strategy (section 14).
+  - Confirm Astro static output and shared-hosting compatibility are preserved (build-time read only; no SSR, no runtime fetch).
+  - Confirm category copy is read from `src/content/products` (or a derived index) and is not hardcoded in any Astro template.
+  - Confirm `ProductCard.astro` and `ProductCategoriesPreview.astro` remain presentation-focused and consume props only, preserving future Decap CMS compatibility.
+  - Confirm `npm run build` passes.

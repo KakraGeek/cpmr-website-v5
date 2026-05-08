@@ -1,0 +1,52 @@
+id: E0.S2
+epic: E0
+title: Configure linting, formatting, and editor config
+status: TODO
+user_story: >
+  As a developer, I want ESLint, Prettier, stylelint, and .editorconfig configured,
+  so that code style and lint quality are deterministic across the team.
+acceptance_criteria:
+  - ESLint configured with Astro and TypeScript support.
+  - Prettier configured and integrated without conflict with ESLint.
+  - Stylelint configured for Astro and CSS files.
+  - .editorconfig enforces LF, UTF-8, and 2-space indentation for Astro and TypeScript files.
+  - npm run lint and npm run format:check pass on a clean checkout.
+tasks:
+  - Add and configure ESLint with Astro and TypeScript rule sets.
+  - Add and configure Prettier with project formatting conventions.
+  - Add and configure stylelint for Astro and CSS linting.
+  - Add .editorconfig with normalized cross-platform editor rules.
+  - Add scripts and dependencies in package.json to run lint and format checks.
+dependencies:
+  - E0.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - .eslintrc.cjs
+    - .prettierrc
+    - .prettierignore
+    - .stylelintrc.json
+    - .editorconfig
+    - package.json
+    - package-lock.json
+  files_forbidden:
+    - src/content/**
+    - src/data/**
+    - src/pages/**
+    - .github/workflows/**
+  verification_commands:
+    - npm run lint
+    - npm run format:check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm no forbidden files were changed.
+  - Confirm lint and formatting configuration follow docs/03_architecture/04_architecture.md validation strategy.
+  - Confirm DESIGN.md validation: no direct token/component implementation changes introduced.
+  - Confirm implementation preserves Astro static output compatibility.
+  - Confirm future Decap CMS compatibility is preserved by keeping editable content outside templates/components and unchanged in this story.
+  - Confirm npm run build passes.

@@ -1,0 +1,100 @@
+id: E4.S4
+epic: E4
+title: Mandate page
+status: TODO
+user_story: >
+  As a policymaker, I want a clear mandate page, so that I can reference CPMR's
+  official institutional remit.
+acceptance_criteria:
+  - Route /about/mandate exists.
+  - Statutory mandate items are displayed in a scannable structure.
+  - Content is sourced from src/content/pages/mandate.md and not hardcoded in templates/components.
+  - Final mandate text is verified by the content owner before publish.
+  - npm run build succeeds with static output compatibility preserved.
+tasks:
+  - Implement or update src/pages/about/mandate.astro as a presentation-focused template.
+  - Create or update src/content/pages/mandate.md with verified statutory text and metadata.
+  - Use appropriate scannable layout patterns (list/table variant where needed) without embedding final text in template.
+  - Verify route generation and build output.
+dependencies:
+  - E4.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/about/mandate.astro
+    - src/content/pages/mandate.md
+    - src/content/pages/**
+  files_forbidden:
+    - src/content/staff/**
+    - src/content/departments/**
+    - src/content/news/**
+    - src/layouts/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm statutory text is verified and no unauthorized paraphrasing is introduced.
+  - Confirm final editable institutional text is in src/content/pages and not hardcoded in Astro templates/components.
+  - Confirm Astro templates remain presentation-focused.
+  - Confirm Decap CMS future compatibility for institutional page editing.
+  - Confirm implementation follows DESIGN.md including Table accessibility rules if table is used.
+  - Confirm implementation follows architecture static routing and build constraints.
+  - Confirm no forbidden files were changed.
+  - Confirm Architect-gate review is completed for route-level change (/about/mandate).
+  - Confirm static build passes.
+id: E4.S4
+epic: E4
+title: Mandate page
+status: TODO
+user_story: >
+  As a policymaker, I want a clear mandate page, so that I can reference CPMR official institutional remit.
+acceptance_criteria:
+  - Route /about/mandate exists.
+  - Statutory mandate items are presented in a scannable format.
+  - Content is sourced from the pages collection.
+  - Published statutory text is verified by content owner.
+tasks:
+  - Create or update src/pages/about/mandate.astro for the mandate route.
+  - Add or update src/content/pages/mandate.md with verified statutory content and metadata.
+  - Implement scannable rendering using sections or Table data variant where appropriate.
+  - Ensure legal-sensitive text is not paraphrased without explicit review approval.
+  - Run build and record content-owner verification evidence.
+dependencies:
+  - E4.S1
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+execution:
+  files_allowed:
+    - src/pages/about/mandate.astro
+    - src/content/pages/mandate.md
+    - src/components/common/Breadcrumbs.*
+    - src/components/common/Table.*
+  files_forbidden:
+    - src/content/staff/**
+    - src/pages/services/**
+    - src/pages/research/**
+    - src/lib/search/**
+    - src/content/config.ts
+    - astro.config.*
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm route /about/mandate renders mandate content from pages collection.
+  - Confirm statutory text is verified and not altered without legal/content-owner approval.
+  - Confirm implementation follows DESIGN.md component/token rules.
+  - Confirm implementation follows architecture static route and content model rules.
+  - Confirm static build passes.
+  - Confirm no forbidden files were changed.
+  - Architect gate: confirm route/content integration change is reviewed by architecture owner.

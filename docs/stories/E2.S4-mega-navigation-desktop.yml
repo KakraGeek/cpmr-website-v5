@@ -1,0 +1,50 @@
+id: E2.S4
+epic: E2
+title: MegaNavigation desktop with hover-intent and keyboard focus open
+status: TODO
+user_story: >
+  As a desktop visitor, I want a two-level mega menu that opens and closes
+  predictably via mouse and keyboard, so that I can browse without disorientation.
+acceptance_criteria:
+  - Two-level mega navigation groups exist for About, Research, Services, Products, News and Events, Resources, and Contact.
+  - Menu opens on click, hover intent, or keyboard focus.
+  - Menu closes on Escape, outside click, or tab-out behavior.
+  - No third-level depth and no auto-rotating featured panels are implemented.
+  - Navigation items are sourced from src/data/navigation/primary.ts.
+tasks:
+  - Build or refine src/components/navigation/MegaNavigation.astro interaction states and accessibility hooks.
+  - Build or refine src/components/navigation/MegaPanel.astro for two-level group rendering.
+  - Create or update typed data model in src/data/navigation/primary.ts.
+  - Add keyboard and pointer interaction handling aligned to hover-intent and close behavior requirements.
+dependencies:
+  - E2.S2
+  - E2.S3
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/components/navigation/MegaNavigation.astro
+    - src/components/navigation/MegaPanel.astro
+    - src/data/navigation/primary.ts
+    - src/data/navigation/README.md
+  files_forbidden:
+    - src/content/**
+    - src/data/footer/**
+    - src/pages/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied for open/close interaction and depth constraints.
+  - Confirm implementation follows DESIGN.md MegaNavigation contract and forbidden patterns.
+  - Confirm implementation follows architecture constraints for static Astro rendering and data-driven navigation.
+  - Confirm no forbidden files were changed.
+  - Confirm Astro static output compatibility is preserved.
+  - Confirm editable navigation structure is stored in src/data/navigation and not hardcoded in component templates.
+  - Confirm files_changed are restricted to required mega navigation component/data paths for future Decap CMS compatibility.
+  - Confirm Architect gate is not required by story map; escalate for Architect review if shared route structures or cross-component navigation contracts are altered.

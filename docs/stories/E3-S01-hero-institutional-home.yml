@@ -1,0 +1,57 @@
+id: E3-S01
+epic: E3
+title: Hero institutional-home variant with exactly two CTAs
+status: TODO
+user_story: >
+  As a first-time visitor, I want a clear institutional hero with exactly two
+  primary CTAs (Research and Services/Contact), so that I immediately
+  understand the CPMR mandate and my next steps.
+acceptance_criteria:
+  - Hero accepts a headline, supporting copy, and exactly two `ButtonLink primary` CTAs, with TypeScript enforcing tuple length 2.
+  - CTA 1 routes to the Research pathway; CTA 2 routes to Services or Contact.
+  - No video-background-with-sound is introduced and no third CTA is added.
+  - Tokenized spacing (`space.12`/`space.16`) and headline scale (`font.size.3xl`/`font.size.4xl`) from the DESIGN.md Hero contract are applied (with `color.bg.subtle`).
+  - All editable hero copy is sourced from a structured data record under `src/data/homepage/`, not hardcoded inside the Astro template.
+tasks:
+  - Define the Hero TypeScript contract in `src/components/content/Hero.types.ts` enforcing exactly two primary CTAs (tuple length 2) for headline, supporting copy, and CTAs.
+  - Implement `src/components/content/Hero.astro` as a presentation-only component that consumes the typed contract via props.
+  - Apply DESIGN.md Hero tokens (`space.12`, `space.16`, `font.size.3xl`, `font.size.4xl`, `color.bg.subtle`) and align with architecture sections 16 and 17.
+  - Create `src/data/homepage/hero.ts` containing the institutional headline, supporting copy, and the two CTA targets (Research, Services/Contact).
+  - Verify the TypeScript compiler rejects any attempt to pass a non-2-length CTA tuple.
+dependencies:
+  - E1-S05
+  - E2-S01
+context_files:
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+  - docs/04_stories/05_story_map.md
+execution:
+  files_allowed:
+    - src/components/content/Hero.astro
+    - src/components/content/Hero.types.ts
+    - src/data/homepage/hero.ts
+  files_forbidden:
+    - src/pages/**
+    - src/layouts/**
+    - src/content/**
+    - src/components/layout/**
+    - src/components/cards/**
+    - public/**
+    - astro.config.mjs
+    - astro.config.ts
+    - package.json
+  verification_commands:
+    - npm run build
+    - npm run typecheck
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied (exactly two CTAs, tokenized scale, no video-background-with-sound, no third CTA).
+  - Confirm no forbidden files were changed.
+  - Confirm implementation honors the DESIGN.md Hero contract and tokens (`space.12`, `space.16`, `font.size.3xl`, `font.size.4xl`, `color.bg.subtle`).
+  - Confirm implementation aligns with architecture sections 16 and 17 and the content architecture homepage strategy (section 14).
+  - Confirm Astro static output and shared-hosting compatibility are preserved (no SSR-only paths, no runtime content fetches).
+  - Confirm editable institutional copy lives in `src/data/homepage/hero.ts` and is not hardcoded inside `Hero.astro`.
+  - Confirm `Hero.astro` remains presentation-focused and consumes props only, preserving future Decap CMS compatibility.
+  - Confirm the static build (`npm run build`) and TypeScript check (`npm run typecheck`) both pass.

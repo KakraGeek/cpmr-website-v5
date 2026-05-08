@@ -1,0 +1,63 @@
+id: E7.S6
+epic: E7
+title: DAU page detail
+status: TODO
+user_story: >
+  As a manufacturer, I want the DAU page to show analysis scope, sample submission requirements,
+  process steps, fees, turnaround, and report collection, so that I can submit samples correctly.
+acceptance_criteria:
+  - "All UX blueprint §17 blocks present, including a before-you-submit checklist (PreSubmitChecklist)."
+  - "FDA registration context and FAQ section included."
+  - "Verified by named DAU content owner before publish."
+  - "Downloadable sample submission form (if any) links via downloads collection slug refs (E10.S2), not ad-hoc hardcoded asset paths in templates."
+  - "No online sample submission portal."
+  - "DAU narrative and structured content authored in src/content/services (e.g. dau entry); templates remain presentation-focused."
+tasks:
+  - "Implement src/pages/services/dau.astro and/or dau slug via service detail with required DAU-specific blocks."
+  - "Author or update src/content/services/dau.md with scope, requirements, process, fees, turnaround, FAQs, and forms slug references."
+  - "Create or update src/components/content/PreSubmitChecklist.astro per UX §17."
+  - "Link form downloads through downloads collection entries once E10.S2 seeds exist."
+dependencies:
+  - E7.S4
+  - E7.S7
+  - E7.S8
+  - E10.S2
+context_files:
+  - docs/04_stories/05_story_map.md
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+execution:
+  files_allowed:
+    - src/pages/services/dau.astro
+    - src/pages/services/[slug].astro
+    - src/components/content/ServiceDetail.astro
+    - src/components/content/PreSubmitChecklist.astro
+    - src/components/content/Table.astro
+    - src/components/content/FAQAccordion.astro
+    - src/components/content/AnnouncementBand.astro
+    - src/lib/content-mappers/**
+    - src/content/services/**
+    - src/content/downloads/**
+  files_forbidden:
+    - src/content/config.ts
+    - src/pages/products/**
+    - astro.config.*
+    - package.json
+  verification_commands:
+    - npx astro check
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied.
+  - Confirm DAU owner sign-off is recorded.
+  - Confirm checklist, FDA context, and FAQ blocks match UX §17 expectations.
+  - Confirm form links resolve through downloads collection slugs, not hardcoded final URLs in components.
+  - Confirm final DAU content lives in src/content/services (and download metadata in src/content/downloads as needed).
+  - Confirm Decap CMS compatibility for DAU and downloads cross-references.
+  - Confirm implementation follows docs/02_design/DESIGN.md.
+  - Confirm implementation follows docs/03_architecture/04_architecture.md.
+  - Confirm no forbidden files were changed.
+  - Confirm static Astro build passes.
+  - Confirm Architect gate or routing-impact review evidence is recorded if routing or integration scope changed.

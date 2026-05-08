@@ -1,0 +1,55 @@
+id: E3-S09
+epic: E3
+title: Partners and affiliations trust strip
+status: TODO
+user_story: >
+  As a stakeholder evaluating credibility, I want a partners and
+  affiliations trust strip on the homepage, so that I see institutional
+  alignment at a glance.
+acceptance_criteria:
+  - Verified partner logos render with accessible names (logos with empty/decorative-only `alt` are not allowed).
+  - All logos are static optimized images served from `public/images` with explicit `width` and `height` attributes set on each image.
+  - The strip is fully omitted from the rendered DOM when no verified logos exist (no placeholder boxes).
+  - Logos and partner metadata are read from `src/data/footer/trust.ts` (the shared source created in E2-S08); the strip never embeds raw logo references inside the Astro template.
+  - Logo permission/use is documented for every rendered partner before the section is allowed to render in production seed data.
+tasks:
+  - Implement `src/components/content/TrustStrip.astro` consuming the typed list exported from `src/data/footer/trust.ts` and honoring the DESIGN.md trust-logos strip tokens (`space.4`, `space.6`).
+  - Render each partner as a real `<img>` (or `<Image>`) with required `alt`, `width`, and `height`, sourced from `public/images`.
+  - Render nothing when the verified list is empty (no placeholders, no skeletons).
+  - Apply the strip layout per UX section 7 step 9 and architecture section 15.
+  - Treat any extension of `src/data/footer/trust.ts` as additive only (do not rewrite the existing E2-S08 schema).
+dependencies:
+  - E2-S08
+context_files:
+  - docs/01_planning/02_prd.md
+  - docs/02_design/03_ux_blueprint.md
+  - docs/02_design/DESIGN.md
+  - docs/03_architecture/04_architecture.md
+  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+  - docs/04_stories/05_story_map.md
+execution:
+  files_allowed:
+    - src/components/content/TrustStrip.astro
+    - src/data/footer/trust.ts
+  files_forbidden:
+    - src/components/layout/**
+    - src/pages/**
+    - src/layouts/**
+    - src/content/**
+    - src/components/cards/**
+    - public/documents/**
+    - astro.config.mjs
+    - astro.config.ts
+    - package.json
+  verification_commands:
+    - npm run build
+qa_checklist:
+  - Confirm every acceptance criterion is satisfied (verified logos with accessible names, explicit dimensions, full omission when empty, permissions documented).
+  - Confirm no forbidden files were changed and any extension of `src/data/footer/trust.ts` is additive without breaking the E2-S08 schema or the footer that consumes it.
+  - Confirm DESIGN.md trust-strip tokens (`space.4`, `space.6`) are honored.
+  - Confirm implementation aligns with architecture section 15 and the content architecture allowed-sources rule (section 7) and image management standards (section 12).
+  - Confirm Astro static output and shared-hosting compatibility are preserved (no SSR-only paths, no runtime fetches).
+  - Confirm logo metadata lives in `src/data/footer/trust.ts` and image binaries live in `public/images`; no logo metadata or copy is hardcoded in any Astro template.
+  - Confirm `TrustStrip.astro` remains presentation-focused and consumes data only, preserving future Decap CMS compatibility.
+  - Confirm content-owner verification of logo permission/use is captured for every rendered partner.
+  - Confirm `npm run build` passes.
