@@ -1,0 +1,17 @@
+{
+  "project": "CPMR v5 Institutional Website Rebuild",
+  "current_story_id": null,
+  "status_values": [
+    "todo",
+    "blocked",
+    "selected",
+    "dev_in_progress",
+    "dev_done",
+    "validation_failed",
+    "validation_passed",
+    "architect_failed",
+    "architect_passed",
+    "done"
+  ],
+  "stories": []
+}

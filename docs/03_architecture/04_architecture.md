@@ -92,6 +92,7 @@ src/
   - `/news/*`
   - `/events/*`
   - `/announcements/*`
+  - `/careers/*`
   - `/resources/*`
   - `/contact`
   - `/search`
@@ -300,6 +301,9 @@ src/
   - sensitive content validation (fees, governance, leadership, contacts),
   - design contract compliance,
   - release readiness sign-off.
+- Workflow guardrails for implementation readiness:
+  - Quality validation is human-owned and must not depend on a dedicated QA agent role.
+  - Backlog sequencing and acceptance are human-owned and must not depend on a dedicated Scrum Master agent role.
 - Non-negotiable enforcement for implementation teams:
   - static `dist` output for public website,
   - no SSR-only MVP dependency,

@@ -35,6 +35,7 @@ This PRD converts the redesign brief, analysis artifact, and locked operating de
 - The site shall support reusable templates for page types (department, service, project, publication, profile, news, event, download).
 - The site shall support cross-linking between related entities (for example department to staff/publications/news).
 - The site shall expose verified contact pathways on key pages.
+- The site shall include a careers and opportunities pathway (jobs, internships, attachments, national service, procurement/tenders where approved) within MVP information architecture.
 
 ## 6. Non-functional requirements
 - Public build must output static assets to `dist`.
@@ -308,3 +309,7 @@ This PRD converts the redesign brief, analysis artifact, and locked operating de
   - Follow BMAD v6 supervised workflow.
   - Require human validation for sensitive institutional content before publish.
   - Keep change logs for requirement and content-scope decisions.
+  - Maintain a human-owned backlog board where each story references PRD, UX, DESIGN, and Architecture IDs plus validation evidence links.
+  - Validation ownership remains with humans; AI outputs are advisory and cannot self-approve release gates.
+  - The implementation workflow must not require a dedicated QA agent role to exist; QA checks are executed by humans using documented checklists and evidence artifacts.
+  - The implementation workflow must not require a dedicated Scrum Master agent role to exist; sequencing, prioritization, and acceptance are executed by human leads.

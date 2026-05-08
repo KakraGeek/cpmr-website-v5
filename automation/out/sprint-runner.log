@@ -1,1 +1,14 @@
 [2026-05-08 15:06:45] Created sample story C:\Users\Desmond Atta Asiedu\Desktop\W-I-P 2025\cpmr-website-v5\docs\stories\E2-S01-site-header.yml
+[2026-05-08 17:17:40] ERROR: while scanning for the next token
+found character '`' that cannot start any token
+  in "C:\Users\Desmond Atta Asiedu\Desktop\W-I-P 2025\cpmr-website-v5\docs\stories\E3-S03-announcement-band-active-window.yml", line 11, column 42
+[2026-05-08 17:18:04] ERROR: while scanning for the next token
+found character '`' that cannot start any token
+  in "C:\Users\Desmond Atta Asiedu\Desktop\W-I-P 2025\cpmr-website-v5\docs\stories\E3-S03-announcement-band-active-window.yml", line 11, column 42
+[2026-05-08 17:52:12] ERROR: while scanning for the next token
+found character '`' that cannot start any token
+  in "C:\Users\Desmond Atta Asiedu\Desktop\W-I-P 2025\cpmr-website-v5\docs\stories\E8-S05-announcements-index-and-detail.yml", line 9, column 5
+[2026-05-08 18:16:24] ERROR: while parsing a block mapping
+  in "C:\Users\Desmond Atta Asiedu\Desktop\W-I-P 2025\cpmr-website-v5\docs\stories\E14.S1-decap-cms-configuration-scaffold.yml", line 63, column 5
+expected <block end>, but found '<scalar>'
+  in "C:\Users\Desmond Atta Asiedu\Desktop\W-I-P 2025\cpmr-website-v5\docs\stories\E14.S1-decap-cms-configuration-scaffold.yml", line 63, column 114

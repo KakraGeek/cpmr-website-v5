@@ -54,7 +54,8 @@ except ImportError:
     print("pip install pyyaml")
     sys.exit(1)
  
-ROOT = Path.cwd()
+# Repo root: parent of automation/ (stable regardless of cwd when invoking this script).
+ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = ROOT / "docs"
 STORIES_DIR = DOCS_DIR / "stories"
 AUTOMATION_DIR = ROOT / "automation"

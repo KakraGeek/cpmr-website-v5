@@ -7,13 +7,20 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "design:lint": "node ./node_modules/@google/design.md/dist/index.js lint docs/02_design/DESIGN.md",
+    "design:export:tailwind": "node ./node_modules/@google/design.md/dist/index.js export --format css-tailwind docs/02_design/DESIGN.md > src/styles/design-theme.css",
+    "design:export:dtcg": "node ./node_modules/@google/design.md/dist/index.js export --format dtcg docs/02_design/DESIGN.md > src/design/tokens.json",
+    "validate": "npm run design:lint && npm run build"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.4",
     "astro": "^6.3.1",
     "tailwindcss": "^4.2.4"
+  },
+  "devDependencies": {
+    "@google/design.md": "^0.1.1"
   }
 }

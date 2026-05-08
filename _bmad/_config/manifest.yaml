@@ -1,0 +1,39 @@
+installation:
+  version: 6.6.0
+  installDate: 2026-05-08T13:50:11.544Z
+  lastUpdated: 2026-05-08T13:50:11.544Z
+modules:
+  - name: core
+    version: 6.6.0
+    installDate: 2026-05-08T13:49:58.633Z
+    lastUpdated: 2026-05-08T13:50:11.229Z
+    source: built-in
+    npmPackage: null
+    repoUrl: null
+  - name: bmm
+    version: 6.6.0
+    installDate: 2026-05-08T13:49:58.067Z
+    lastUpdated: 2026-05-08T13:50:11.233Z
+    source: built-in
+    npmPackage: null
+    repoUrl: null
+  - name: tea
+    version: v1.15.1
+    installDate: 2026-05-08T13:50:09.080Z
+    lastUpdated: 2026-05-08T13:50:11.413Z
+    source: external
+    npmPackage: bmad-method-test-architecture-enterprise
+    repoUrl: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
+    channel: stable
+    sha: 7c94bdc6e3d2c8c3cad09eb0a32a42fade0e9079
+  - name: bmb
+    version: v1.7.0
+    installDate: 2026-05-08T13:50:10.800Z
+    lastUpdated: 2026-05-08T13:50:11.544Z
+    source: external
+    npmPackage: bmad-builder
+    repoUrl: https://github.com/bmad-code-org/bmad-builder
+    channel: stable
+    sha: 86033fc9aeae2ca6d52c7cdb675c1f4bf17fc1c1
+ides:
+  - cursor
