@@ -10,6 +10,10 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "lint": "npm run lint:eslint && npm run lint:style",
+    "lint:eslint": "eslint . --ext .astro,.cjs,.js,.mjs,.ts",
+    "lint:style": "stylelint \"src/**/*.{astro,css}\"",
+    "format:check": "prettier package.json package-lock.json .eslintrc.cjs .prettierrc .stylelintrc.json --check",
     "design:lint": "node ./node_modules/@google/design.md/dist/index.js lint docs/02_design/DESIGN.md",
     "design:export:tailwind": "node ./node_modules/@google/design.md/dist/index.js export --format css-tailwind docs/02_design/DESIGN.md > src/styles/design-theme.css",
     "design:export:dtcg": "node ./node_modules/@google/design.md/dist/index.js export --format dtcg docs/02_design/DESIGN.md > src/design/tokens.json",
@@ -21,6 +25,17 @@
     "tailwindcss": "^4.2.4"
   },
   "devDependencies": {
-    "@google/design.md": "^0.1.1"
+    "@google/design.md": "^0.1.1",
+    "@typescript-eslint/eslint-plugin": "^8.59.2",
+    "@typescript-eslint/parser": "^8.59.2",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-astro": "^1.7.0",
+    "postcss-html": "^1.8.1",
+    "prettier": "^3.8.3",
+    "prettier-plugin-astro": "^0.14.1",
+    "stylelint": "^17.11.0",
+    "stylelint-config-html": "^1.1.0",
+    "stylelint-config-standard": "^40.0.0"
   }
 }

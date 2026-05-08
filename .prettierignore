@@ -1,0 +1,8 @@
+.astro/
+dist/
+node_modules/
+coverage/
+automation/out/
+_bmad-output/
+src/design/tokens.json
+src/styles/design-theme.css

@@ -1,0 +1,24 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "ignoreFiles": [
+    ".astro/**",
+    "dist/**",
+    "node_modules/**",
+    "src/design/tokens.json",
+    "src/styles/design-theme.css"
+  ],
+  "rules": {
+    "alpha-value-notation": null,
+    "color-function-alias-notation": null,
+    "color-function-notation": null,
+    "import-notation": null,
+    "media-feature-range-notation": null,
+    "property-no-vendor-prefix": null
+  },
+  "overrides": [
+    {
+      "files": ["**/*.astro"],
+      "extends": ["stylelint-config-html/astro"]
+    }
+  ]
+}
