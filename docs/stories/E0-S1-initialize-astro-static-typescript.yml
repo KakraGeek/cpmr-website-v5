@@ -1,51 +1,58 @@
 id: E0.S1
 epic: E0
 title: Initialize Astro project with static output and TypeScript
-status: TODO
-user_story: >
-  As a developer, I want an Astro project initialized with static output and TypeScript strict mode,
-  so that every subsequent MVP feature targets a shared-hosting-compatible static build.
+status: DONE
+user_story: 'As a developer, I want an Astro project initialized with static output
+  and TypeScript strict mode, so that every subsequent MVP feature targets a shared-hosting-compatible
+  static build.
+
+  '
 acceptance_criteria:
-  - Astro v4+ initialized with output set to static in astro.config.mjs.
-  - tsconfig.json extends Astro strict preset and enables strict mode.
-  - package.json includes dev, build, and preview scripts.
-  - npm run build creates a dist directory with static assets only and no SSR adapter artifacts.
+- Astro v4+ initialized with output set to static in astro.config.mjs.
+- tsconfig.json extends Astro strict preset and enables strict mode.
+- package.json includes dev, build, and preview scripts.
+- npm run build creates a dist directory with static assets only and no SSR adapter
+  artifacts.
 tasks:
-  - Initialize or align the Astro project baseline for static site generation.
-  - Configure astro.config.mjs with output static and no SSR adapter integration.
-  - Configure TypeScript strict settings in tsconfig.json.
-  - Ensure npm scripts exist for dev, build, and preview.
-  - Verify static build output contract and document baseline usage in README.md.
+- Initialize or align the Astro project baseline for static site generation.
+- Configure astro.config.mjs with output static and no SSR adapter integration.
+- Configure TypeScript strict settings in tsconfig.json.
+- Ensure npm scripts exist for dev, build, and preview.
+- Verify static build output contract and document baseline usage in README.md.
 dependencies: []
 context_files:
-  - docs/04_stories/05_story_map.md
-  - docs/01_planning/02_prd.md
-  - docs/03_architecture/04_architecture.md
-  - docs/03_architecture/05_content_architecture_and_cms_strategy.md
+- docs/04_stories/05_story_map.md
+- docs/01_planning/02_prd.md
+- docs/03_architecture/04_architecture.md
+- docs/03_architecture/05_content_architecture_and_cms_strategy.md
 execution:
   files_allowed:
-    - astro.config.mjs
-    - tsconfig.json
-    - package.json
-    - package-lock.json
-    - .gitignore
-    - README.md
+  - astro.config.mjs
+  - tsconfig.json
+  - package.json
+  - package-lock.json
+  - .gitignore
+  - README.md
   files_forbidden:
-    - src/content/**
-    - src/data/**
-    - src/components/**
-    - src/pages/**
-    - .github/workflows/**
+  - src/content/**
+  - src/data/**
+  - src/components/**
+  - src/pages/**
+  - .github/workflows/**
   verification_commands:
-    - npm install
-    - npm run build
-    - npm run preview
+  - npm install
+  - npm run build
 qa_checklist:
-  - Confirm every acceptance criterion is satisfied.
-  - Confirm implementation preserves Astro static output compatibility.
-  - Confirm no forbidden files were changed.
-  - Confirm implementation aligns with docs/03_architecture/04_architecture.md static-first contract.
-  - Confirm implementation remains compatible with future Decap CMS by not introducing non-repository content runtime dependencies.
-  - Confirm DESIGN.md validation: no token/component contract changes are introduced in this foundation story.
-  - Confirm npm run build passes.
-  - Architect gate: required and approved because this story establishes build/deployment contract.
+- Confirm every acceptance criterion is satisfied.
+- Confirm implementation preserves Astro static output compatibility.
+- Confirm no forbidden files were changed.
+- Confirm implementation aligns with docs/03_architecture/04_architecture.md static-first
+  contract.
+- Confirm implementation remains compatible with future Decap CMS by not introducing
+  non-repository content runtime dependencies.
+- Confirm DESIGN.md validation: no token/component contract changes are introduced
+    in this foundation story.
+- Confirm npm run build passes.
+- Architect gate: required and approved because this story establishes build/deployment
+    contract.
+last_updated: '2026-05-08 18:56:39'

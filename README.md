@@ -1,46 +1,30 @@
-# Astro Starter Kit: Basics
+# CPMR website v5
 
-```sh
-npm create astro@latest -- --template basics
-```
+Static-first Astro site for the CPMR v5 rebuild. Builds to a `dist/` folder suitable for shared hosting (no SSR adapter in this baseline).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Requirements
 
-## 🚀 Project Structure
+- Node.js 22.12+ (see `package.json` `engines`)
 
-Inside of your Astro project, you'll see the following folders and files:
+## Commands
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+From the repository root:
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+| Command | Purpose |
+| --- | --- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Local development server (default Astro port) |
+| `npm run build` | Production build into `./dist/` (static HTML, CSS, JS only) |
+| `npm run preview` | Serve `./dist/` locally to verify the build |
 
-## 🧞 Commands
+## Static output
 
-All commands are run from the root of the project, from a terminal:
+`astro.config.mjs` sets `output: 'static'`. After `npm run build`, deploy the contents of `dist/`; there is no server-side rendering adapter in this project.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## TypeScript
 
-## 👀 Want to learn more?
+`tsconfig.json` extends `astro/tsconfigs/strict` with `compilerOptions.strict` enabled.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Design tooling (optional)
+
+This repo includes scripts to lint and export tokens from `docs/02_design/DESIGN.md`. See `package.json` for `design:*` and `validate` scripts.
